@@ -57,8 +57,8 @@ namespace AdventOfCode.Problems.Day3
 
         public static Object Solve()
         {
-            Point[] gridPointsForWire1 = FindGridPoints(wire1).ToArray();
-            Point[] gridPointsForWire2 = FindGridPoints(wire2).ToArray();
+            Point[] gridPointsForWire1 = [.. FindGridPoints(wire1)];
+            Point[] gridPointsForWire2 = [.. FindGridPoints(wire2)];
 
             var xPointsWire1 = gridPointsForWire1.DistinctBy(point => point.X).Select(point => point.X).ToArray();
             var yPointsWire1 = gridPointsForWire1.DistinctBy(point => point.Y).Select(point => point.Y).ToArray();
@@ -129,8 +129,8 @@ namespace AdventOfCode.Problems.Day3
 
         public static Object Solve()
         {
-            Point[] gridPointsForWire1 = FindGridPoints(wire1).ToArray();
-            Point[] gridPointsForWire2 = FindGridPoints(wire2).ToArray();
+            Point[] gridPointsForWire1 = [.. FindGridPoints(wire1)];
+            Point[] gridPointsForWire2 = [.. FindGridPoints(wire2)];
 
             var xPointsWire1 = gridPointsForWire1.DistinctBy(point => point.X).Select(point => point.X).ToArray();
             var yPointsWire1 = gridPointsForWire1.DistinctBy(point => point.Y).Select(point => point.Y).ToArray();

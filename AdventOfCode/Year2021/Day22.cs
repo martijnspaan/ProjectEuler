@@ -20,17 +20,21 @@ namespace AdventOfCode.Year2021
 
             Regex cuboidMatch = new Regex(@"(?<state>on|off) x=(?<x1>-?\d+)..(?<x2>-?\d+),y=(?<y1>-?\d+)..(?<y2>-?\d+),z=(?<z1>-?\d+)..(?<z2>-?\d+)");
 
-            List<(int x1, int x2, int y1, int y2, int z1, int z2, bool on)> cuboids = input.Select(line =>
-            {
-                var match = cuboidMatch.Match(line);
-                int x1 = int.Parse(match.Groups["x1"].Value);
-                int x2 = int.Parse(match.Groups["x2"].Value);
-                int y1 = int.Parse(match.Groups["y1"].Value);
-                int y2 = int.Parse(match.Groups["y2"].Value);
-                int z1 = int.Parse(match.Groups["z1"].Value);
-                int z2 = int.Parse(match.Groups["z2"].Value);
-                return (Math.Min(x1, x2), Math.Max(x1, x2), Math.Min(y1, y2), Math.Max(y1, y2), Math.Min(z1, z2), Math.Max(z1, z2), match.Groups["state"].Value == "on");
-            }).ToList();
+            List<(int x1, int x2, int y1, int y2, int z1, int z2, bool on)> cuboids =
+            [
+                .. input.Select(line =>
+                {
+                    var match = cuboidMatch.Match(line);
+                    int x1 = int.Parse(match.Groups["x1"].Value);
+                    int x2 = int.Parse(match.Groups["x2"].Value);
+                    int y1 = int.Parse(match.Groups["y1"].Value);
+                    int y2 = int.Parse(match.Groups["y2"].Value);
+                    int z1 = int.Parse(match.Groups["z1"].Value);
+                    int z2 = int.Parse(match.Groups["z2"].Value);
+                    return (Math.Min(x1, x2), Math.Max(x1, x2), Math.Min(y1, y2), Math.Max(y1, y2), Math.Min(z1, z2),
+                        Math.Max(z1, z2), match.Groups["state"].Value == "on");
+                })
+            ];
 
             int min = -50;//Math.Min(Math.Min(cuboids.Min(cuboid => cuboid.x1), cuboids.Min(cuboid => cuboid.y1)), cuboids.Min(cuboid => cuboid.z1));
             int max = 50;//Math.Max(Math.Max(cuboids.Max(cuboid => cuboid.x2), cuboids.Max(cuboid => cuboid.y2)), cuboids.Max(cuboid => cuboid.z2));
@@ -63,17 +67,21 @@ namespace AdventOfCode.Year2021
 
             Regex cuboidMatch = new Regex(@"(?<state>on|off) x=(?<x1>-?\d+)..(?<x2>-?\d+),y=(?<y1>-?\d+)..(?<y2>-?\d+),z=(?<z1>-?\d+)..(?<z2>-?\d+)");
 
-            List<(int x1, int x2, int y1, int y2, int z1, int z2, bool on)> cuboids = input.Select(line =>
-            {
-                var match = cuboidMatch.Match(line);
-                int x1 = int.Parse(match.Groups["x1"].Value);
-                int x2 = int.Parse(match.Groups["x2"].Value);
-                int y1 = int.Parse(match.Groups["y1"].Value);
-                int y2 = int.Parse(match.Groups["y2"].Value);
-                int z1 = int.Parse(match.Groups["z1"].Value);
-                int z2 = int.Parse(match.Groups["z2"].Value);
-                return (Math.Min(x1, x2), Math.Max(x1, x2), Math.Min(y1, y2), Math.Max(y1, y2), Math.Min(z1, z2), Math.Max(z1, z2), match.Groups["state"].Value == "on");
-            }).ToList();
+            List<(int x1, int x2, int y1, int y2, int z1, int z2, bool on)> cuboids =
+            [
+                .. input.Select(line =>
+                {
+                    var match = cuboidMatch.Match(line);
+                    int x1 = int.Parse(match.Groups["x1"].Value);
+                    int x2 = int.Parse(match.Groups["x2"].Value);
+                    int y1 = int.Parse(match.Groups["y1"].Value);
+                    int y2 = int.Parse(match.Groups["y2"].Value);
+                    int z1 = int.Parse(match.Groups["z1"].Value);
+                    int z2 = int.Parse(match.Groups["z2"].Value);
+                    return (Math.Min(x1, x2), Math.Max(x1, x2), Math.Min(y1, y2), Math.Max(y1, y2), Math.Min(z1, z2),
+                        Math.Max(z1, z2), match.Groups["state"].Value == "on");
+                })
+            ];
 
             int min = Math.Min(Math.Min(cuboids.Min(cuboid => cuboid.x1), cuboids.Min(cuboid => cuboid.y1)), cuboids.Min(cuboid => cuboid.z1));
             int max = Math.Max(Math.Max(cuboids.Max(cuboid => cuboid.x2), cuboids.Max(cuboid => cuboid.y2)), cuboids.Max(cuboid => cuboid.z2));

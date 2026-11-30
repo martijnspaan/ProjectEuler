@@ -213,7 +213,7 @@ namespace Mathematics.Extentions
 
 		public static IEnumerable<String> CircularList(this IEnumerable<char> source)
 		{
-			return Permutation.Calc(true, source.ToArray());
+			return Permutation.Calc(true, [.. source]);
 		}
 
 		public static IEnumerable<Int64> PermutationsList(this Int64 source)
@@ -228,7 +228,7 @@ namespace Mathematics.Extentions
 
 		public static IEnumerable<String> PermutationsList(this IEnumerable<char> source)
 		{
-			return Permutation.Calc(false, source.ToArray());
+			return Permutation.Calc(false, [.. source]);
 		}
     }
 }

@@ -10,7 +10,8 @@ namespace AdventOfCode.Year2021.Day4
     {
         public static object Solve()
         {
-            int[] calledNumbers = { 68, 30, 65, 69, 5, 78, 41, 73, 55, 0, 76, 98, 79, 42, 37, 21, 9, 34, 56, 33, 64, 54, 24, 43, 15, 58, 61, 38, 12, 20, 4, 26, 87, 95, 94, 89, 83, 74, 97, 77, 67, 40, 63, 88, 19, 31, 81, 80, 60, 14, 18, 47, 93, 57, 17, 90, 84, 85, 48, 6, 91, 7, 86, 13, 51, 53, 8, 16, 23, 66, 36, 39, 32, 82, 72, 11, 52, 28, 62, 70, 59, 50, 1, 46, 96, 71, 35, 10, 25, 22, 27, 99, 29, 45, 44, 3, 75, 92, 49, 2 };
+            int[] calledNumbers = [68, 30, 65, 69, 5, 78, 41, 73, 55, 0, 76, 98, 79, 42, 37, 21, 9, 34, 56, 33, 64, 54, 24, 43, 15, 58, 61, 38, 12, 20, 4, 26, 87, 95, 94, 89, 83, 74, 97, 77, 67, 40, 63, 88, 19, 31, 81, 80, 60, 14, 18, 47, 93, 57, 17, 90, 84, 85, 48, 6, 91, 7, 86, 13, 51, 53, 8, 16, 23, 66, 36, 39, 32, 82, 72, 11, 52, 28, 62, 70, 59, 50, 1, 46, 96, 71, 35, 10, 25, 22, 27, 99, 29, 45, 44, 3, 75, 92, 49, 2
+            ];
 
             List<BingoCard> bingoCards = File.ReadAllLines(@"Year2021\input\Day4.txt").ToBingoCards();
 
@@ -35,7 +36,8 @@ namespace AdventOfCode.Year2021.Day4
     {
         public static object Solve()
         {
-            int[] calledNumbers = { 68, 30, 65, 69, 5, 78, 41, 73, 55, 0, 76, 98, 79, 42, 37, 21, 9, 34, 56, 33, 64, 54, 24, 43, 15, 58, 61, 38, 12, 20, 4, 26, 87, 95, 94, 89, 83, 74, 97, 77, 67, 40, 63, 88, 19, 31, 81, 80, 60, 14, 18, 47, 93, 57, 17, 90, 84, 85, 48, 6, 91, 7, 86, 13, 51, 53, 8, 16, 23, 66, 36, 39, 32, 82, 72, 11, 52, 28, 62, 70, 59, 50, 1, 46, 96, 71, 35, 10, 25, 22, 27, 99, 29, 45, 44, 3, 75, 92, 49, 2 };
+            int[] calledNumbers = [68, 30, 65, 69, 5, 78, 41, 73, 55, 0, 76, 98, 79, 42, 37, 21, 9, 34, 56, 33, 64, 54, 24, 43, 15, 58, 61, 38, 12, 20, 4, 26, 87, 95, 94, 89, 83, 74, 97, 77, 67, 40, 63, 88, 19, 31, 81, 80, 60, 14, 18, 47, 93, 57, 17, 90, 84, 85, 48, 6, 91, 7, 86, 13, 51, 53, 8, 16, 23, 66, 36, 39, 32, 82, 72, 11, 52, 28, 62, 70, 59, 50, 1, 46, 96, 71, 35, 10, 25, 22, 27, 99, 29, 45, 44, 3, 75, 92, 49, 2
+            ];
 
             List<BingoCard> bingoCards = File.ReadAllLines(@"Year2021\input\Day4.txt").ToBingoCards();
 
@@ -62,7 +64,7 @@ namespace AdventOfCode.Year2021.Day4
     {
         public static List<BingoCard> ToBingoCards(this string[] input)
         {
-            return input.Split().Select(cardLines => new BingoCard(cardLines.ToArray())).ToList();
+            return [.. input.Split().Select(cardLines => new BingoCard([.. cardLines]))];
         }
     }
 
@@ -81,7 +83,11 @@ namespace AdventOfCode.Year2021.Day4
 
             for (int row = 0; row < rows; row++)
             {
-                int[] lineNumbers = cardInput.ElementAt(row).Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
+                int[] lineNumbers =
+                [
+                    .. cardInput.ElementAt(row).Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                        .Select(int.Parse)
+                ];
                 for (int column = 0; column < lineNumbers.Length; column++)
                 {
                     _numbers[row, column] = lineNumbers[column];
@@ -168,7 +174,7 @@ namespace AdventOfCode.Extensions
     {
         public static IEnumerable<IEnumerable<string>> Split(this IEnumerable<string> input, string separator = "")
         {
-            List<string> group = new();
+            List<string> group = [];
             foreach (var line in input)
             {
                 if (line.Equals(separator) is false)
@@ -176,7 +182,7 @@ namespace AdventOfCode.Extensions
                 else
                 {
                     yield return group;
-                    group = new();
+                    group = [];
                 }
             }
         }

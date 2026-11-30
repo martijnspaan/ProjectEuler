@@ -26,7 +26,7 @@ namespace AdventOfCode.Year2021
                 step++;
 
                 anyHasMoved = false;
-                canMove = new();
+                canMove = [];
 
                 foreach (var (x, y) in matrix.Positions())
                 {
@@ -46,7 +46,7 @@ namespace AdventOfCode.Year2021
 
                 anyHasMoved |= canMove.Count > 0;
 
-                canMove = new();
+                canMove = [];
 
                 foreach (var (x, y) in matrix.Positions())
                 {

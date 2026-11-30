@@ -7,12 +7,12 @@ namespace Mathematics.Common
 {
 	class Permutation
 	{
-		private static List<String> permutations = new List<string>();
+		private static List<String> permutations = [];
 
 		private static char[] inputSet;
 		private static int elementLevel = -1;
 		private static int numberOfElements;
-		private static int[] permutationValue = new int[0];
+		private static int[] permutationValue = [];
 
 		public static IList<String> Calc(bool circular, params char [] values)
 		{
@@ -21,9 +21,9 @@ namespace Mathematics.Common
 			numberOfElements = values.Count();
 
 			// Initialize for calculation
-			permutations = new List<string>();
+			permutations = [];
 			elementLevel = -1;
-			permutationValue = new int[0];
+			permutationValue = [];
 			Array.Resize(ref permutationValue, inputSet.Length);
 
 			if (circular)

@@ -14,7 +14,7 @@ namespace AdventOfCode.Year2021
 
         public long SolvePart1(string puzzleInput)
         {
-            List<Scanner> scanners = puzzleInput.ToScanners().ToList();
+            List<Scanner> scanners = [.. puzzleInput.ToScanners()];
 
             do
             {
@@ -55,9 +55,9 @@ namespace Models
     {
         public int Id { get; set; }
 
-        public List<Position> Beacons { get; set; } = new();
+        public List<Position> Beacons { get; set; } = [];
 
-        public List<int> NonOverlappingScanners = new();
+        public List<int> NonOverlappingScanners = [];
 
         public Position Position { get; set; }
 
@@ -65,8 +65,8 @@ namespace Models
 
         public (int X, int Y, int Z) Orientation { get; set; }
 
-        private static readonly List<(int X, int Y, int Z)> Orientations = new()
-        {
+        private static readonly List<(int X, int Y, int Z)> Orientations =
+        [
             (-1, 1, -1),
             (-1, -1, -1),
             (-1, -1, 1),
@@ -74,8 +74,8 @@ namespace Models
             (1, -1, -1),
             (1, -1, 1),
             (1, 1, 1),
-            (1, 1, -1),
-        };
+            (1, 1, -1)
+        ];
 
         public Scanner(string input)
         {
@@ -228,8 +228,11 @@ namespace Models
 
                                 Facing = facing;*/
 
-                                Beacons = Beacons.Select(beacon =>
-                                    CalculateAbsolute(beacon, delta, orientation, facing)).ToList();
+                                Beacons =
+                                [
+                                    .. Beacons.Select(beacon =>
+                                        CalculateAbsolute(beacon, delta, orientation, facing))
+                                ];
 
                                 Position = new Position(0, 0, 0);
 

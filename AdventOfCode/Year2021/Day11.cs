@@ -9,8 +9,8 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "5483143223\n2745854711\n5264556173\n6141336146\n6357385478\n4167524645\n2176841721\n6882881134\n4846848554\n5283751526";
 
-        public List<(int X, int Y)> Offsets = new()
-        {
+        public List<(int X, int Y)> Offsets =
+        [
             (0, -1),
             (1, -1),
             (1, 0),
@@ -18,8 +18,8 @@ namespace AdventOfCode.Year2021
             (0, 1),
             (-1, 1),
             (-1, 0),
-            (-1, -1),
-        };
+            (-1, -1)
+        ];
 
         public long SolvePart1(string puzzleInput)
         {
@@ -27,7 +27,7 @@ namespace AdventOfCode.Year2021
 
             long flashes = 0;
 
-            List<(int X, int Y)> hasFlashed = new();
+            List<(int X, int Y)> hasFlashed = [];
 
             for (int i = 0; i < 100; i++)
             {
@@ -61,7 +61,7 @@ namespace AdventOfCode.Year2021
                     input.Set(pos, 0);
                 }
                 flashes += hasFlashed.Count;
-                hasFlashed = new();
+                hasFlashed = [];
             }
 
             return flashes;
@@ -73,7 +73,7 @@ namespace AdventOfCode.Year2021
 
             long flashes = 0;
 
-            List<(int X, int Y)> hasFlashed = new ();
+            List<(int X, int Y)> hasFlashed = [];
 
             for (int i = 1; i < 1000; i++)
             {
@@ -110,7 +110,7 @@ namespace AdventOfCode.Year2021
                     input.Set(pos, 0);
                 }
                 flashes += hasFlashed.Count;
-                hasFlashed = new();
+                hasFlashed = [];
             }
 
             return flashes;

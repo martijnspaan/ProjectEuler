@@ -24,11 +24,11 @@ namespace AdventOfCode.Year2021
 
             Dictionary<int, int[]> possibleValues = new()
             {
-                { 4, new[] { 2, 3, 4, 9 } },
-                { 8, new[] { 1, 2, 4, 5, 6, 9 } },
-                { 9, new[] { 6, 7, 8, 9 } },
-                { 11, new[] { 1, 2, 5, 6, 7, 9 } },
-                { 12, new[] { 1, 2, 9 } },
+                { 4, [2, 3, 4, 9] },
+                { 8, [1, 2, 4, 5, 6, 9] },
+                { 9, [6, 7, 8, 9] },
+                { 11, [1, 2, 5, 6, 7, 9] },
+                { 12, [1, 2, 9] },
             };
 
             /*List<long> results = new List<long>
@@ -173,46 +173,49 @@ namespace AdventOfCode.Day24Extensions
     {
         public static Operation[] ToOperations(this string input)
         {
-            return input.Split('\n').Select(op =>
-            {
-                string[] opTokens = op.Split(' ');
-                short operation = opTokens[0] switch
+            return
+            [
+                .. input.Split('\n').Select(op =>
                 {
-                    "inp" => 0,
-                    "add" => 1,
-                    "mul" => 2,
-                    "div" => 3,
-                    "mod" => 4,
-                    "eql" => 5,
-                    _ => throw new NotSupportedException()
-                };
-
-                if (opTokens.Length == 2)
-                {
-                    return new Operation
+                    string[] opTokens = op.Split(' ');
+                    short operation = opTokens[0] switch
                     {
-                        operation = operation,
-                        a = opTokens[1][0]
+                        "inp" => 0,
+                        "add" => 1,
+                        "mul" => 2,
+                        "div" => 3,
+                        "mod" => 4,
+                        "eql" => 5,
+                        _ => throw new NotSupportedException()
                     };
-                }
 
-                if (short.TryParse(opTokens[2], out short value))
-                {
+                    if (opTokens.Length == 2)
+                    {
+                        return new Operation
+                        {
+                            operation = operation,
+                            a = opTokens[1][0]
+                        };
+                    }
+
+                    if (short.TryParse(opTokens[2], out short value))
+                    {
+                        return new Operation
+                        {
+                            operation = operation,
+                            a = opTokens[1][0],
+                            value = value
+                        };
+                    }
+
                     return new Operation
                     {
                         operation = operation,
                         a = opTokens[1][0],
-                        value = value
+                        b = opTokens[2][0]
                     };
-                }
-
-                return new Operation
-                {
-                    operation = operation,
-                    a = opTokens[1][0],
-                    b = opTokens[2][0]
-                };
-            }).ToArray();
+                })
+            ];
         }
     }
 }

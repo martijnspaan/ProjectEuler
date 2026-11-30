@@ -19,9 +19,9 @@ namespace Mathematics.Common
 
 		public BinaryTree(string rawInput)
 		{
-			var lines = rawInput.Split(new [] {"\r\n"}, StringSplitOptions.None);
+			var lines = rawInput.Split(["\r\n"], StringSplitOptions.None);
 			Value = Convert.ToInt32(lines[0]);
-			lines.Skip(1).ForEach(x => AddLevel(x.Split(' ').Select(y => Convert.ToInt32(y)).ToArray()));
+			lines.Skip(1).ForEach(x => AddLevel([.. x.Split(' ').Select(y => Convert.ToInt32(y))]));
 		}
 
 		public override int Level { get { return 0; } }
@@ -36,11 +36,11 @@ namespace Mathematics.Common
 			{
 				Left = new BinaryTreeItem { Value = items[0], Level = _maxLevel, Index = 0 };
 				Right = new BinaryTreeItem { Value = items[1], Level = _maxLevel, Index = 1 };
-				_levels.Add(_maxLevel, new List<BinaryTreeItem> { Left, Right});
+				_levels.Add(_maxLevel, [Left, Right]);
 			}
 			else
 			{
-				_levels.Add(_maxLevel, new List<BinaryTreeItem>());
+				_levels.Add(_maxLevel, []);
 				for (int i = 0; i < items.Length; i++)
 				{
 					var treeItem = new BinaryTreeItem { Value = items[i], Level = _maxLevel, Index = i };
@@ -84,7 +84,7 @@ namespace Mathematics.Common
 					if (i != (levelItems.Count-1))
 						currentValues.AddRange(calculatedLevelValues[i].Select(x => x + levelItem.Value));
 
-					newValues.Add(new List<int> {currentValues.Max()});
+					newValues.Add([currentValues.Max()]);
 				}
 
 				calculatedLevelValues = newValues;

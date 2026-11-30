@@ -56,8 +56,11 @@ namespace AdventOfCode.Year2021.Day5
     {
         public static List<Line> ToLines(this string[] input, bool includeDiagonal = false)
         {
-            return input.Select(lineInput => new Line(lineInput))
-                .Where(line => includeDiagonal || line.IsStraight()).ToList();
+            return
+            [
+                .. input.Select(lineInput => new Line(lineInput))
+                    .Where(line => includeDiagonal || line.IsStraight())
+            ];
         }
     }
 

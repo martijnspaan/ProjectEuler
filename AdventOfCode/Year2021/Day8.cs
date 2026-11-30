@@ -34,8 +34,9 @@ namespace AdventOfCode.Models
         public SignalWire(string input)
         {
             string[] inputTokens = input.Split(" | ");
-            SignalPatterns = inputTokens[0].Split(" ").Select(token => new string(token.OrderBy(c => c).ToArray())).ToList();
-            ValuePatterns = inputTokens[1].Split(" ").Select(token => new string(token.OrderBy(c => c).ToArray())).ToArray();
+            SignalPatterns =
+                [.. inputTokens[0].Split(" ").Select(token => new string(token.OrderBy(c => c).ToArray()))];
+            ValuePatterns = [.. inputTokens[1].Split(" ").Select(token => new string(token.OrderBy(c => c).ToArray()))];
 
             RMap.Add(1, SignalPatterns.Single(x => x.Length == 2));
             Map.Add(RMap[1], 1);

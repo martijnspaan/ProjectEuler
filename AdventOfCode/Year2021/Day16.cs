@@ -142,7 +142,7 @@ namespace AdventOfCode.Models
             {
                 long totalPackets = TakeInt64(11);
 
-                List<Packet> subPackets = new List<Packet>();
+                List<Packet> subPackets = [];
 
                 for (int i = 0; i < totalPackets; i++)
                 {

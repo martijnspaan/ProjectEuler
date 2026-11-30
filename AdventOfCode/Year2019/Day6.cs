@@ -62,7 +62,11 @@ namespace AdventOfCode.Problems.Day6
 
         public static Object Solve()
         {
-            OrbitPair[] orbitPairs = orbitPairsInput.Split(',').Select(pair => pair.Split(')')).Select(pair => new OrbitPair(pair[1], pair[0])).ToArray();
+            OrbitPair[] orbitPairs =
+            [
+                .. orbitPairsInput.Split(',').Select(pair => pair.Split(')'))
+                    .Select(pair => new OrbitPair(pair[1], pair[0]))
+            ];
             var orbitDict = new Dictionary<string, int> {{"COM", orbitPairs.Length}};
 
             foreach (var orbitPair in orbitPairs)
@@ -91,7 +95,11 @@ namespace AdventOfCode.Problems.Day6
 
         public static Object Solve()
         {
-            OrbitPair[] orbitPairs = orbitPairsInput.Split(',').Select(pair => pair.Split(')')).Select(pair => new OrbitPair(pair[1], pair[0])).ToArray();
+            OrbitPair[] orbitPairs =
+            [
+                .. orbitPairsInput.Split(',').Select(pair => pair.Split(')'))
+                    .Select(pair => new OrbitPair(pair[1], pair[0]))
+            ];
 
             var youPair = orbitPairs.First(pair => pair.Code == "YOU");
             var sanPair = orbitPairs.First(pair => pair.Code == "SAN");

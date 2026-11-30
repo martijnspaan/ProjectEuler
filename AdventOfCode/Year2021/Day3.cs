@@ -61,10 +61,18 @@ namespace AdventOfCode.Year2021.Day3
             for (int i = 0; i < rateLength; i++)
             {
                 if (oxygenGeneratorRatingInput.Length > 1)
-                    oxygenGeneratorRatingInput = oxygenGeneratorRatingInput.Where(binary => FindMostCommonBit(i, oxygenGeneratorRatingInput) == binary[i]).ToArray();
+                    oxygenGeneratorRatingInput =
+                    [
+                        .. oxygenGeneratorRatingInput.Where(binary =>
+                            FindMostCommonBit(i, oxygenGeneratorRatingInput) == binary[i])
+                    ];
 
                 if (CO2ScrubberRatingInput.Length > 1)
-                    CO2ScrubberRatingInput = CO2ScrubberRatingInput.Where(binary => FindLeastCommonBit(i, CO2ScrubberRatingInput) == binary[i]).ToArray();
+                    CO2ScrubberRatingInput =
+                    [
+                        .. CO2ScrubberRatingInput.Where(binary =>
+                            FindLeastCommonBit(i, CO2ScrubberRatingInput) == binary[i])
+                    ];
             }
 
 

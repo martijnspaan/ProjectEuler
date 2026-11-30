@@ -18,7 +18,11 @@ namespace AdventOfCode.Year2021
         {
             var input = puzzleInput.Split('\n').Select(line => new Chunk(line));
 
-            long[] scores = input.Where(chunk => chunk.GetIllegalCharacter() == ' ').Select(chunk => chunk.AutoCompleteScore()).OrderBy(score => score).ToArray();
+            long[] scores =
+            [
+                .. input.Where(chunk => chunk.GetIllegalCharacter() == ' ').Select(chunk => chunk.AutoCompleteScore())
+                    .OrderBy(score => score)
+            ];
 
             return scores[scores.Length / 2];
         }

@@ -13,7 +13,7 @@ namespace AdventOfCode.Year2021
         {
             int[,] heightMap = puzzleInput.ToIntMatrix();
 
-            LowPoint[] lowPoints = heightMap.GetLowPoints().ToArray();
+            LowPoint[] lowPoints = [.. heightMap.GetLowPoints()];
 
             return lowPoints.Select(lowPoint => lowPoint.Value).Sum() + lowPoints.Length;
         }
@@ -22,7 +22,7 @@ namespace AdventOfCode.Year2021
         {
             int[,] heightMap = puzzleInput.ToIntMatrix();
 
-            LowPoint[] lowPoints = heightMap.GetLowPoints().ToArray();
+            LowPoint[] lowPoints = [.. heightMap.GetLowPoints()];
 
             return heightMap.GetBasinSizes(lowPoints).OrderByDescending(size => size).Take(3).Aggregate(1, (a, b)=> a * b);
         }
@@ -80,7 +80,7 @@ namespace AdventOfCode.Extensions
             foreach (LowPoint lowPoint in lowPoints)
             {
                 var start = new Point(lowPoint.X, lowPoint.Y);
-                yield return start.GetFlowPoints(heightMap, new List<Point> { start });
+                yield return start.GetFlowPoints(heightMap, [start]);
             }
         }
     }

@@ -48,14 +48,14 @@ namespace AdventOfCode.Extensions
     {
         public static int[] ToIntArray(this string[] lines)
         {
-            return lines.Select(int.Parse).ToArray();
+            return [.. lines.Select(int.Parse)];
         }
         public static int[] ToIntArray(this string line)
         {
             if (string.IsNullOrWhiteSpace(line))
-                return new int[0];
+                return [];
 
-            return line.Split(",").Select(value => int.Parse(value.Trim())).ToArray();
+            return [.. line.Split(",").Select(value => int.Parse(value.Trim()))];
         }
     }
 }
