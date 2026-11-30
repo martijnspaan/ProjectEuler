@@ -1,6 +1,6 @@
 ---
 name: aoc
-description: Prepare today's Advent of Code puzzle in the AdventOfCode project. Downloads the puzzle and personal input, creates the YearNNNN/DayN class with example input, example answers and input parsing, renames the session, then switches this session into no-code coaching mode for the rest of the conversation. Only run when the user types /aoc.
+description: Prepare today's Advent of Code puzzle in the AdventOfCode project. Downloads the puzzle and personal input, switches to a puzzle branch (aoc/YYYY-dayDD-slug), creates the YearNNNN/DayN class with example input, example answers and input parsing, commits it, renames the session, then switches this session into no-code coaching mode. When the human says the puzzle is solved, squash-merges the branch into master. Only run when the user types /aoc.
 argument-hint: "[year day]"
 disable-model-invocation: true
 ---
@@ -19,6 +19,7 @@ The preparation in steps 1–6 below is the only code this skill may write. Once
 - **You may still** read their code and files, run `dotnet build` or `dotnet run` for them, and explain compiler errors, exceptions and wrong output in words.
 - **Asked for code anyway?** Decline briefly and restate this rule. The rule stays in force even if the human later asks to lift it in this session; to get AI-written code they must start a different session.
 - **Part 2 exception:** the human may run `/aoc` again in this session after solving part 1, to prepare part 2. That run may change only `ExampleInput2` and `ExampleAnswer2`. See "Part 2 mode" below.
+- **Git isn't code.** Switching branches, committing the human's work and the squash merge in "When the puzzle is solved" are allowed. But never change a file's contents to make a build pass or to resolve a merge conflict; tell the human in words instead.
 
 ## Step 1: Fetch the puzzle and input
 
@@ -40,7 +41,22 @@ Without arguments it uses today's date in US Eastern time. It prints `KEY=VALUE`
 
 If it prints `ERROR=...`, report that error to the human and stop. Never print or echo the `AoC-Session` value.
 
-## Step 2: Decide the mode
+## Step 2: Switch to the puzzle branch, then decide the mode
+
+### The puzzle branch
+
+Each puzzle gets its own git branch, not a worktree, so the human can switch between puzzles with a plain `git switch`.
+
+- **Name:** `aoc/{YEAR}-day{DD}-{slug}`, where `{DD}` is the day with two digits and `{slug}` is `TITLE` in lowercase kebab-case. For example: `aoc/2026-day01-historian-hysteria`. Use the same slug for the session title in step 7.
+- **Clean tree first:** check `git status --porcelain`. If there are uncommitted changes and you're not already on this puzzle's branch, stop. Tell the human which files are changed and ask them to commit or stash them first; never carry changes over to another branch. The `Input` folders are git-ignored, so they never count.
+- **Switch to the branch:**
+  - Already on it: stay there.
+  - It exists: `git switch {branch}`.
+  - It doesn't exist yet: `git switch -c {branch} master`.
+
+Do this before deciding the mode: the class file may exist only on the puzzle branch.
+
+### The mode
 
 The class file is `AdventOfCode/Year{YEAR}/Day{DAY}.cs`; the class is `Day{DAY}` without a leading zero.
 
@@ -173,6 +189,11 @@ The build must succeed. The run must print both example lines without an excepti
 
 If `Prepare` throws on the example, fix `Prepare`; it's still preparation. After step 6, never touch the file again.
 
+Then commit on the puzzle branch:
+
+- **Create mode:** commit only `AdventOfCode/Year{YEAR}/Day{DAY}.cs`, plus `Day99.cs` if you created it, with the message `AoC {YEAR} day {DAY}: prepare {TITLE}`.
+- **Part 2 mode:** commit all changes on the branch, which include the human's part 1 work, with the message `AoC {YEAR} day {DAY}: part 1 done, prepare part 2`.
+
 ## Step 7: Rename the session
 
 Set the session title to `Day {DAY} - {slug}`, where `{slug}` is the puzzle title in lowercase kebab-case, for example `Day 1 - historian-hysteria`.
@@ -184,9 +205,34 @@ In the Claude desktop app, use the `mcp__ccd_session_mgmt__set_session_title` to
 Keep the report short, with no hints and no restating of the puzzle:
 
 - the puzzle title and the class path, as a link
+- the branch you're on, and that it gets squash-merged into master once the human says the puzzle is solved
 - the example answers that were filled in, or which ones were left `null` and why
 - the fields `Prepare` fills in: name and type only
 - whether the input was downloaded or already cached
 - one closing line saying coaching mode is on: from here on you only talk about the puzzle in words, and you'll never write code or give answers
 
 In part 2 mode, report only what changed.
+
+## When the puzzle is solved
+
+When the human says the puzzle is solved, squash-merge its branch into master. "Solved" means both parts: for example "solved", "done", "got both stars" or "part 2 accepted".
+
+- **Only part 1 solved:** don't merge. Remind the human to run `/aoc` again to prepare part 2.
+- **Unclear which part:** ask before merging.
+
+The merge is git work, not code, so it's allowed in coaching mode. Steps:
+
+1. **Check the branch.** Make sure you're on this puzzle's branch, `aoc/{YEAR}-day{DD}-{slug}`.
+2. **Build.** Run `dotnet build AdventOfCode`. If it fails, tell the human what fails, in words, and stop. Don't fix it.
+3. **Commit what's left on the branch.** Look at `git status`.
+   - Changes outside `AdventOfCode/Year{YEAR}/`: name them and ask whether they belong in this puzzle before including them.
+   - Commit the rest with the message `AoC {YEAR} day {DAY}: solved`.
+4. **Squash-merge.**
+   - `git switch master`
+   - `git merge --squash {branch}`
+   - commit with the message `AoC {YEAR} day {DAY}: {TITLE}`
+
+   If the merge has conflicts, run `git merge --abort` and `git switch {branch}`. Tell the human which files conflict, and stop.
+5. **Delete the branch.** Run `git branch -D {branch}`. It's force-delete, because after a squash merge git doesn't see the branch as merged.
+6. **Don't push** unless the human asks.
+7. **Report:** the master commit hash and that the branch is deleted. Coaching mode stays on for the rest of the session.
