@@ -1,7 +1,7 @@
 ﻿using Mathematics.Common;
 using System;
 using System.Linq;
-using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using AdventOfCode.Year2021;
 
@@ -24,13 +24,13 @@ namespace AdventOfCode
 
                 // Solve part 1
                 string puzzleInput = "0";
-                using (var webClient = new WebClient())
+                using (var httpClient = new HttpClient())
                 {
-                    webClient.Headers.Add(HttpRequestHeader.Cookie, "session=" + Environment.GetEnvironmentVariable("AoC-Session"));
+                    httpClient.DefaultRequestHeaders.Add("Cookie", "session=" + Environment.GetEnvironmentVariable("AoC-Session"));
                     var puzzleDay = day.Name.Replace("Day", string.Empty);
                     try
                     {
-                        puzzleInput = webClient.DownloadString($"https://adventofcode.com/2021/day/{puzzleDay}/input");
+                        puzzleInput = httpClient.GetStringAsync($"https://adventofcode.com/2021/day/{puzzleDay}/input").GetAwaiter().GetResult();
                         puzzleInput = puzzleInput.Trim(' ', '\r', '\n');
                     }
                     catch

@@ -6,11 +6,6 @@ namespace Mathematics.Extentions
 {
 	public static class Compare
 	{
-		public static IEnumerable<T> DistinctBy<T, TIdentity>(this IEnumerable<T> source, Func<T, TIdentity> identitySelector)
-		{
-			return source.Distinct(Compare.By(identitySelector));
-		}
-
 		public static IEqualityComparer<TSource> By<TSource, TIdentity>(Func<TSource, TIdentity> identitySelector)
 		{
 			return new DelegateComparer<TSource, TIdentity>(identitySelector);
