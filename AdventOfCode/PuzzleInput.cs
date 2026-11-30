@@ -31,8 +31,9 @@ internal static class PuzzleInput
 
             using var http = new HttpClient();
             http.DefaultRequestHeaders.Add("Cookie", $"session={session}");
-            http.DefaultRequestHeaders.UserAgent.ParseAdd(
-                Setting("AoC-UserAgent") ?? "AdventOfCode-dotnet-runner");
+            // Added without validation: free-form contact text isn't a valid "product/version" token.
+            http.DefaultRequestHeaders.TryAddWithoutValidation(
+                "User-Agent", Setting("AoC-UserAgent") ?? "AdventOfCode-dotnet-runner");
 
             // Throws (and caches nothing) if the puzzle isn't unlocked yet or the session expired.
             var text = await http.GetStringAsync($"https://adventofcode.com/{year}/day/{day}/input");

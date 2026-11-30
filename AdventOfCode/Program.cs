@@ -7,9 +7,10 @@ using AdventOfCode;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8; // so ✓/✗ render in the Windows console
 
-// Usage:
+// Which puzzle runs, in order of precedence:
+//   dotnet run -- 2026 5   -> that specific day
+//   [Focus] on a class     -> that puzzle (only one class may have it)
 //   dotnet run             -> the newest DayN in the newest YearNNNN (the day you're working on)
-//   dotnet run -- 2026 5   -> a specific day
 var puzzles = Assembly.GetExecutingAssembly().GetTypes()
     .Where(t => t is { IsClass: true, IsAbstract: false } && typeof(IPuzzle).IsAssignableFrom(t))
     .Select(t => (Type: t, Match: Regex.Match(t.FullName!, @"\.Year(\d{4})\.Day0?([1-9]|1\d|2[0-5])$")))
@@ -17,9 +18,19 @@ var puzzles = Assembly.GetExecutingAssembly().GetTypes()
     .Select(x => (x.Type, Year: int.Parse(x.Match.Groups[1].Value), Day: int.Parse(x.Match.Groups[2].Value)))
     .ToList();
 
+var focused = puzzles.Where(p => p.Type.IsDefined(typeof(FocusAttribute), inherit: false)).ToList();
+if (args.Length < 2 && focused.Count > 1)
+{
+    Console.WriteLine("[Focus] is on more than one puzzle; keep it on one:");
+    focused.ForEach(p => Console.WriteLine($"  {p.Type.FullName}"));
+    return;
+}
+
 var target = args.Length >= 2
     ? puzzles.FirstOrDefault(p => p.Year == int.Parse(args[0]) && p.Day == int.Parse(args[1]))
-    : puzzles.OrderBy(p => p.Year).ThenBy(p => p.Day).LastOrDefault();
+    : focused.Count == 1
+        ? focused[0]
+        : puzzles.OrderBy(p => p.Year).ThenBy(p => p.Day).LastOrDefault();
 
 if (target.Type is null)
 {
@@ -29,6 +40,8 @@ if (target.Type is null)
     return;
 }
 
+if (args.Length < 2 && focused.Count == 1)
+    Console.WriteLine($">>> FOCUS: {target.Year} day {target.Day} (remove [Focus] from {target.Type.Name} to return to the newest day) <<<");
 Console.WriteLine($"=== Advent of Code {target.Year} - Day {target.Day} ({target.Type.FullName}) ===");
 
 string input = null;
