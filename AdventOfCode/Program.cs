@@ -1,67 +1,84 @@
-﻿using Mathematics.Common;
-using System;
+﻿using System;
+using System.Diagnostics;
 using System.Linq;
-using System.Net.Http;
 using System.Reflection;
-using AdventOfCode.Year2021;
+using System.Text.RegularExpressions;
+using AdventOfCode;
 
-namespace AdventOfCode
+Console.OutputEncoding = System.Text.Encoding.UTF8; // so ✓/✗ render in the Windows console
+
+// Usage:
+//   dotnet run             -> the newest DayN in the newest YearNNNN (the day you're working on)
+//   dotnet run -- 2026 5   -> a specific day
+var puzzles = Assembly.GetExecutingAssembly().GetTypes()
+    .Where(t => t is { IsClass: true, IsAbstract: false } && typeof(IPuzzle).IsAssignableFrom(t))
+    .Select(t => (Type: t, Match: Regex.Match(t.FullName!, @"\.Year(\d{4})\.Day0?([1-9]|1\d|2[0-5])$")))
+    .Where(x => x.Match.Success) // also skips the Day99 template
+    .Select(x => (x.Type, Year: int.Parse(x.Match.Groups[1].Value), Day: int.Parse(x.Match.Groups[2].Value)))
+    .ToList();
+
+var target = args.Length >= 2
+    ? puzzles.FirstOrDefault(p => p.Year == int.Parse(args[0]) && p.Day == int.Parse(args[1]))
+    : puzzles.OrderBy(p => p.Year).ThenBy(p => p.Day).LastOrDefault();
+
+if (target.Type is null)
 {
-    class Program
-    {
-        static void Main()
-        {
-            HiPerfTimer timer = new HiPerfTimer();
-            foreach (Type day in Assembly.GetEntryAssembly().GetTypes()
-                .Where(x => x.IsInterface is false && typeof(IDay).IsAssignableFrom(x) && !x.Name.EndsWith("99") && x.Namespace.Contains("2021"))
-                .OrderByDescending(x => int.Parse(x.Name.Replace("Day", string.Empty))))
-            {
-                Console.WriteLine("=======================================");
-                Console.WriteLine(day.Namespace + "." + day.Name);
-                Console.WriteLine("=======================================");
-                
-                IDay puzzle = (IDay)Activator.CreateInstance(day);
+    Console.WriteLine(args.Length >= 2
+        ? $"No IPuzzle class found for {args[0]} day {args[1]}."
+        : "No IPuzzle classes found. Copy Year2026/Day99.cs to DayN.cs to get started.");
+    return;
+}
 
-                // Solve part 1
-                string puzzleInput = "0";
-                using (var httpClient = new HttpClient())
-                {
-                    httpClient.DefaultRequestHeaders.Add("Cookie", "session=" + Environment.GetEnvironmentVariable("AoC-Session"));
-                    var puzzleDay = day.Name.Replace("Day", string.Empty);
-                    try
-                    {
-                        puzzleInput = httpClient.GetStringAsync($"https://adventofcode.com/2021/day/{puzzleDay}/input").GetAwaiter().GetResult();
-                        puzzleInput = puzzleInput.Trim(' ', '\r', '\n');
-                    }
-                    catch
-                    {
-                        Console.WriteLine("Could not find puzzle input for " + day.Name);
-                    }
-                }
+Console.WriteLine($"=== Advent of Code {target.Year} - Day {target.Day} ({target.Type.FullName}) ===");
 
-                Console.WriteLine("Example : " + puzzle.SolvePart1(puzzle.ExampleInput));
-                timer.Start();
-                long solutionPart1 = puzzle.SolvePart1(puzzleInput);
-                timer.Stop();
-                if (solutionPart1 > 0)
-                    TextCopy.ClipboardService.SetText(solutionPart1.ToString());
-                Console.WriteLine("Solution: " + solutionPart1);
-                Console.WriteLine("Duration: " + timer.DurationFormatted);
-                Console.WriteLine();
+string input = null;
+try
+{
+    input = await PuzzleInput.GetAsync(target.Year, target.Day);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Puzzle input unavailable: {ex.Message}");
+}
 
-                Console.WriteLine("Example : " + puzzle.SolvePart2(puzzle.ExampleInput));
-                timer.Start();
-                long solutionPart2 = puzzle.SolvePart2(puzzleInput);
-                timer.Stop();
-                if (solutionPart2 > 0)
-                    TextCopy.ClipboardService.SetText(solutionPart2.ToString());
-                Console.WriteLine("Solution: " + solutionPart2);
-                Console.WriteLine("Duration: " + timer.DurationFormatted);
-                Console.WriteLine();
+// Separate instances for the example and the real input, so part 2 can continue on part 1's state.
+var example = (IPuzzle)Activator.CreateInstance(target.Type)!;
+var real = (IPuzzle)Activator.CreateInstance(target.Type)!;
+var realPart1Ran = false;
 
-                Console.ReadKey();
-                Console.WriteLine();
-            }
-        }
-    }
+Console.WriteLine();
+Run("Part 1", (p, s) => p.SolvePart1(s), example.ExampleAnswer1);
+Console.WriteLine();
+Run("Part 2", (p, s) => p.SolvePart2(s), example.ExampleAnswer2);
+
+void Run(string label, Func<IPuzzle, string, object> solve, object expected)
+{
+    var exampleResult = Time(() => solve(example, example.ExampleInput), out var exampleMs);
+    var passed = expected is null || exampleResult?.ToString() == expected.ToString();
+    var verdict = expected is null ? "(not checked)" : passed ? "✓" : $"✗ expected {expected}";
+    Console.WriteLine($"{label} example: {exampleResult} {verdict}   [{exampleMs:0.###} ms]");
+
+    if (!passed || input is null)
+        return; // don't run the real input until the example passes
+
+    // Part 2 relies on part 1 having run on the same instance.
+    if (label == "Part 2" && !realPart1Ran)
+        real.SolvePart1(input);
+
+    var answer = Time(() => solve(real, input), out var answerMs);
+    if (label == "Part 1")
+        realPart1Ran = true;
+
+    Console.WriteLine($"{label} answer:  {answer}   [{answerMs:0.###} ms]");
+
+    if (answer is not null && answer.ToString() != "0")
+        TextCopy.ClipboardService.SetText(answer.ToString()!);
+}
+
+static object Time(Func<object> action, out double milliseconds)
+{
+    var start = Stopwatch.GetTimestamp();
+    var result = action();
+    milliseconds = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+    return result;
 }
