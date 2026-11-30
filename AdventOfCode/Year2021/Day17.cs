@@ -6,13 +6,13 @@ using Mathematics.Extentions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day17 : IDay
+    class Day17 : IPuzzle
     {
         public string ExampleInput => "target area: x=20..30, y=-10..-5";
 
         public Regex PuzzleRegex = new(@"x=(?<x1>[\-0-9]+)..(?<x2>[\-0-9]+), y=(?<y1>[\-0-9]+)..(?<y2>[\0-9]+)");
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             var match = PuzzleRegex.Match(puzzleInput);
             int x1 = int.Parse(match.Groups["x1"].Value);
@@ -54,7 +54,7 @@ namespace AdventOfCode.Year2021
             return highestPoint;
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var match = PuzzleRegex.Match(puzzleInput);
             int x1 = int.Parse(match.Groups["x1"].Value);

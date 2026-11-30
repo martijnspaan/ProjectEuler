@@ -4,11 +4,11 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day7 : IDay
+    class Day7 : IPuzzle
     {
         public string ExampleInput => "16,1,2,0,4,2,7,1,2,14";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             int[] input = puzzleInput.ToIntArray();
 
@@ -18,7 +18,7 @@ namespace AdventOfCode.Year2021
             }).Min();
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             int[] input = puzzleInput.ToIntArray();
 

@@ -13,6 +13,9 @@ public interface IPuzzle
 {
     string ExampleInput { get; }
 
+    /// <summary>Example input for part 2, when the puzzle gives a different one.</summary>
+    string ExampleInput2 => ExampleInput;
+
     /// <summary>Expected example answer for part 1; null means "not checked".</summary>
     object ExampleAnswer1 => null;
 

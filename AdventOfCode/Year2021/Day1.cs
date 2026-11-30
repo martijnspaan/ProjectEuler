@@ -3,15 +3,17 @@ using System.IO;
 using System.Linq;
 using AdventOfCode.Extensions;
 
-namespace AdventOfCode.Year2021.Day1
+namespace AdventOfCode.Year2021
 {
-    class Part1
+    class Day1 : IPuzzle
     {
-        public static object Solve()
+        public string ExampleInput => "";
+
+        public object SolvePart1(string puzzleInput)
         {
             int largerMeasurements = 0;
 
-            int[] input = File.ReadAllLines(@"Year2021\input\Day1.txt").ToIntArray();
+            int[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToIntArray();
 
             for (int i = 0; i < input.Length - 1; i++)
             {
@@ -21,15 +23,12 @@ namespace AdventOfCode.Year2021.Day1
 
             return largerMeasurements;
         }
-    }
-    
-    class Part2
-    {
-        public static object Solve()
+
+        public object SolvePart2(string puzzleInput)
         {
             int largerMeasurements = 0;
 
-            int[] input = File.ReadAllLines(@"Year2021\input\Day1.txt").ToIntArray();
+            int[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToIntArray();
 
             for (int i = 2; i < input.Length - 1; i++)
             {

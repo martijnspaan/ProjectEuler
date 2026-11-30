@@ -5,11 +5,11 @@ using Mathematics.Extentions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day25 : IDay
+    class Day25 : IPuzzle
     {
         public string ExampleInput => "v...>>.vv>\n.vv>>.vv..\n>>.>v>...v\n>>v>>.>.v.\nv>v.vv.v..\n>.>>..v...\n.vv..>.>v.\nv.v..>>v.v\n....v..v.>";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             (char[,] matrix, int width, int height) = puzzleInput.ToCucumberMatrix();
 
@@ -86,7 +86,7 @@ namespace AdventOfCode.Year2021
             Console.WriteLine();
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             (char[,] matrix, int width, int height) = puzzleInput.ToCucumberMatrix();
 

@@ -46,17 +46,33 @@ var example = (IPuzzle)Activator.CreateInstance(target.Type)!;
 var real = (IPuzzle)Activator.CreateInstance(target.Type)!;
 var realPart1Ran = false;
 
-Console.WriteLine();
-Run("Part 1", (p, s) => p.SolvePart1(s), example.ExampleAnswer1);
-Console.WriteLine();
-Run("Part 2", (p, s) => p.SolvePart2(s), example.ExampleAnswer2);
-
-void Run(string label, Func<IPuzzle, string, object> solve, object expected)
+// When part 2 has its own example, give it a fresh instance that first runs part 1 on that example.
+var example2 = example;
+if (example.ExampleInput2 != example.ExampleInput)
 {
-    var exampleResult = Time(() => solve(example, example.ExampleInput), out var exampleMs);
-    var passed = expected is null || exampleResult?.ToString() == expected.ToString();
-    var verdict = expected is null ? "(not checked)" : passed ? "✓" : $"✗ expected {expected}";
-    Console.WriteLine($"{label} example: {exampleResult} {verdict}   [{exampleMs:0.###} ms]");
+    example2 = (IPuzzle)Activator.CreateInstance(target.Type)!;
+    try { example2.SolvePart1(example.ExampleInput2); } catch { /* part 1 may not apply to the part 2 example */ }
+}
+
+Console.WriteLine();
+Run("Part 1", (p, s) => p.SolvePart1(s), example.ExampleAnswer1, example, example.ExampleInput);
+Console.WriteLine();
+Run("Part 2", (p, s) => p.SolvePart2(s), example.ExampleAnswer2, example2, example.ExampleInput2);
+
+void Run(string label, Func<IPuzzle, string, object> solve, object expected, IPuzzle exampleInstance, string exampleInput)
+{
+    var passed = true;
+    if (string.IsNullOrEmpty(exampleInput))
+    {
+        Console.WriteLine($"{label} example: (none)");
+    }
+    else
+    {
+        var exampleResult = Time(() => solve(exampleInstance, exampleInput), out var exampleMs);
+        passed = expected is null || exampleResult?.ToString() == expected.ToString();
+        var verdict = expected is null ? "(not checked)" : passed ? "✓" : $"✗ expected {expected}";
+        Console.WriteLine($"{label} example: {exampleResult} {verdict}   [{exampleMs:0.###} ms]");
+    }
 
     if (!passed || input is null)
         return; // don't run the real input until the example passes

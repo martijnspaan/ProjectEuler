@@ -4,16 +4,18 @@ using System.IO;
 using System.Linq;
 using AdventOfCode.Extensions;
 
-namespace AdventOfCode.Year2021.Day2
+namespace AdventOfCode.Year2021
 {
-    class Part1
+    class Day2 : IPuzzle
     {
-        public static object Solve()
+        public string ExampleInput => "";
+
+        public object SolvePart1(string puzzleInput)
         {
             int horizontal = 0;
             int depth = 0;
 
-            string[] input = File.ReadAllLines(@"Year2021\input\Day2.txt");
+            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
             foreach (var line in input)
             {
                 var (direction, amount) = line.Split(' ');
@@ -34,17 +36,14 @@ namespace AdventOfCode.Year2021.Day2
 
             return horizontal * depth;
         }
-    }
-    
-    class Part2
-    {
-        public static object Solve()
+
+        public object SolvePart2(string puzzleInput)
         {
             int horizontal = 0;
             int depth = 0;
             int aim = 0;
 
-            string[] input = File.ReadAllLines(@"Year2021\input\Day2.txt");
+            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
             foreach (var line in input)
             {
                 var (direction, amountString) = line.Split(' ');

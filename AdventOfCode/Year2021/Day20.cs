@@ -5,11 +5,11 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day20 : IDay
+    class Day20 : IPuzzle
     {
         public string ExampleInput => "..#.#..#####.#.#.#.###.##.....###.##.#..###.####..#####..#....#..#..##..###..######.###...####..#..#####..##..#.#####...##.#.#..#.##..#.#......#.###.######.###.####...#.##.##..#..#..#####.....#.#....###..#.##......#.....#..#..#..##..#...##.######.####.####.#.#...#.......#..#.#.#...####.##.#......#..#...##.#.##..#...##.#.##..###.#......#.#.......#.#.#.####.###.##...#.....####.#..#..#.##.#....##..#.####....##...##..#...#......#.#.......#.......##..####..#...#.#.#...##..#.#..###..#####........#..####......#..#\n\n#..#.\n#....\n##..#\n..#..\n..###";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             var input = puzzleInput.Split("\n\n");
 
@@ -78,7 +78,7 @@ namespace AdventOfCode.Year2021
             return algorithm[value] == '#';
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var input = puzzleInput.Split("\n\n");
 

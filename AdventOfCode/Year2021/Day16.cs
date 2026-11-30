@@ -7,18 +7,18 @@ using static System.String;
 
 namespace AdventOfCode.Year2021
 {
-    class Day16 : IDay
+    class Day16 : IPuzzle
     {
         public string ExampleInput => "A0016C880162017C3686B18A3D4780";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             puzzleInput.HexToBinaryString().ParsePackets().ToList();
 
             return 0; // Removed quick and dirty code for summing up values
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var packets = puzzleInput.HexToBinaryString().ParsePackets();
 

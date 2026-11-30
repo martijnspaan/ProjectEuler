@@ -7,12 +7,12 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day24 : IDay
+    class Day24 : IPuzzle
     {
         public string ExampleInput => "inp z\ninp x\nmul z 3\neql z x";
         //public string ExampleInput => "inp w\nadd z w\nmod z 2\ndiv w 2\nadd y w\nmod y 2\ndiv w 2\nadd x w\nmod x 2\ndiv w 2\nmod w 2";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             if (puzzleInput == ExampleInput) return 0;
 
@@ -150,7 +150,7 @@ namespace AdventOfCode.Year2021
             return variables['z'];
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             string[] alu = puzzleInput.Split('\n');
 

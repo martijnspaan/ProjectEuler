@@ -5,11 +5,11 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day21 : IDay
+    class Day21 : IPuzzle
     {
         public string ExampleInput => "Player 1 starting position: 4\nPlayer 2 starting position: 8";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             var matches = Regex.Matches(puzzleInput, @"Player (?<player>\d).*(?<start>\d)");
             int player1Position = int.Parse(matches[0].Groups["start"].Value);
@@ -63,7 +63,7 @@ namespace AdventOfCode.Year2021
             return Math.Min(player1Points, player2Points) * diceRolls;
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var matches = Regex.Matches(puzzleInput, @"Player (?<player>\d).*(?<start>\d)");
 

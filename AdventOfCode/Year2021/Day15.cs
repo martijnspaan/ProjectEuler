@@ -3,18 +3,18 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day15 : IDay
+    class Day15 : IPuzzle
     {
         public string ExampleInput => "1163751742\n1381373672\n2136511328\n3694931569\n7463417111\n1319128137\n1359912421\n3125421639\n1293138521\n2311944581";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             int[,] input = puzzleInput.ToIntMatrix();
 
             return input.FindFastestPath();
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             int[,] input = puzzleInput.ToIntMatrix();
 

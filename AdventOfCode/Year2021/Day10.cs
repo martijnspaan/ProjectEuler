@@ -3,18 +3,18 @@ using System.Linq;
 
 namespace AdventOfCode.Year2021
 {
-    class Day10 : IDay
+    class Day10 : IPuzzle
     {
         public string ExampleInput => "[({(<(())[]>[[{[]{<()<>>\n[(()[<>])]({[<{<<[]>>(\n{([(<{}[<>[]}>{[]{[(<()>\n(((({<>}<{<{<>}{[]{[]{}\n[[<[([]))<([[{}[[()]]]\n[{[{({}]{}}([{[{{{}}([]\n{<[[]]>}<{[{[{[]{()[[[]\n[<(<(<(<{}))><([]([]()\n<{([([[(<>()){}]>(<<{{\n<{([{{}}[<[[[<>{}]]]>[]]";
         
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             var input = puzzleInput.Split('\n').Select(line => new Chunk(line));
 
             return input.Select(chunk => chunk.GetIllegalCharacter()).Select(Chunk.Score).Sum();
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var input = puzzleInput.Split('\n').Select(line => new Chunk(line));
 

@@ -5,11 +5,11 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day14 : IDay
+    class Day14 : IPuzzle
     {
         public string ExampleInput => "NNCB\n\nCH -> B\nHH -> N\nCB -> H\nNH -> C\nHB -> C\nHC -> B\nHN -> C\nNN -> C\nBH -> H\nNC -> B\nNB -> B\nBN -> B\nBB -> N\nBC -> B\nCC -> N\nCN -> C";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             var (polymer, mapping) = puzzleInput.ToPolymerDefinition();
 
@@ -34,7 +34,7 @@ namespace AdventOfCode.Year2021
             return groups.Max(group => group.Count()) - groups.Min(group => group.Count());
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             var (template, mapping) = puzzleInput.ToPolymerDefinition();
 

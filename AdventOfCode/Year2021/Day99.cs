@@ -3,18 +3,18 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day99 : IDay
+    class Day99 : IPuzzle
     {
         public string ExampleInput => "";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             int[] input = puzzleInput.ToIntArray();
 
             return 0;
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             int[] input = puzzleInput.ToIntArray();
 

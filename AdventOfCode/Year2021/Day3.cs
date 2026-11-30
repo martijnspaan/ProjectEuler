@@ -2,13 +2,15 @@
 using System.IO;
 using System.Linq;
 
-namespace AdventOfCode.Year2021.Day3
+namespace AdventOfCode.Year2021
 {
-    class Part1
+    class Day3 : IPuzzle
     {
-        public static object Solve()
+        public string ExampleInput => "";
+
+        public object SolvePart1(string puzzleInput)
         {
-            string[] input = File.ReadAllLines(@"Year2021\input\Day3.txt");
+            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
 
             int rateLength = input.First().Length;
 
@@ -45,16 +47,13 @@ namespace AdventOfCode.Year2021.Day3
 
             return gammaRate * epsilonRate;
         }
-    }
-    
-    class Part2
-    {
-        public static object Solve()
+
+        public object SolvePart2(string puzzleInput)
         {
             int result = 0;
 
-            string[] oxygenGeneratorRatingInput = File.ReadAllLines(@"Year2021\input\Day3.txt");
-            string[] CO2ScrubberRatingInput = File.ReadAllLines(@"Year2021\input\Day3.txt");
+            string[] oxygenGeneratorRatingInput = puzzleInput.ReplaceLineEndings("\n").Split('\n');
+            string[] CO2ScrubberRatingInput = puzzleInput.ReplaceLineEndings("\n").Split('\n');
 
             int rateLength = oxygenGeneratorRatingInput.First().Length;
 

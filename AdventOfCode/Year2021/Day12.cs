@@ -3,18 +3,18 @@ using AdventOfCode.Extensions;
 
 namespace AdventOfCode.Year2021
 {
-    class Day12 : IDay
+    class Day12 : IPuzzle
     {
         public string ExampleInput => "start-A\nstart-b\nA-c\nA-b\nb-d\nA-end\nb-end";
 
-        public long SolvePart1(string puzzleInput)
+        public object SolvePart1(string puzzleInput)
         {
             IDictionary<string, ICollection<string>> map = puzzleInput.PlotMap();
 
             return FindRoutes(map, "start", "", null);
         }
 
-        public long SolvePart2(string puzzleInput)
+        public object SolvePart2(string puzzleInput)
         {
             IDictionary<string, ICollection<string>> map = puzzleInput.PlotMap();
 

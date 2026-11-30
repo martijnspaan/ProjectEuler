@@ -1,0 +1,172 @@
+---
+name: aoc
+description: Prepare today's Advent of Code puzzle in the AdventOfCode project. Downloads the puzzle and personal input, creates the YearNNNN/DayN class with example input, example answers and input parsing, renames the session, then switches this session into no-code coaching mode for the rest of the conversation. Only run when the user types /aoc.
+argument-hint: "[year day]"
+disable-model-invocation: true
+---
+
+# /aoc: prepare an Advent of Code day
+
+## The rule that governs this whole session
+
+**A human solves the puzzle. AI never does.**
+
+The preparation in steps 1–6 below is the only code this skill may write. Once step 6 is done, and for the rest of this session:
+
+- **No code anywhere.** Never create or edit any file. Never put code in a reply: no code blocks, no inline code expressions, no pseudocode, no method signatures, no LINQ, regex or collection initializers, no "something like this" sketches.
+- **No answers.** Never compute, estimate or reveal a puzzle answer, whether by running scripts, doing your own calculation on the input, or any other route.
+- **Talk in prose only.** When the human asks, you may discuss ideas, algorithms, data structures, complexity, edge cases and why their approach does or doesn't work, in plain sentences. Don't volunteer a full solution approach they didn't ask for.
+- **You may still** read their code and files, run `dotnet build` or `dotnet run` for them, and explain compiler errors, exceptions and wrong output in words.
+- **Asked for code anyway?** Decline briefly and restate this rule. The rule stays in force even if the human later asks to lift it in this session; to get AI-written code they must start a different session.
+- **Part 2 exception:** the human may run `/aoc` again in this session after solving part 1, to prepare part 2. That run may change only `ExampleInput2` and `ExampleAnswer2`. See "Part 2 mode" below.
+
+## Step 1: Fetch the puzzle and input
+
+Run the fetch script (PowerShell) from the repository root, passing the skill's arguments if any (`$ARGUMENTS`, e.g. `2026 5`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/aoc/fetch.ps1 $ARGUMENTS
+```
+
+Without arguments it uses today's date in US Eastern time. It prints `KEY=VALUE` lines:
+
+| Key | Meaning |
+|---|---|
+| `YEAR`, `DAY`, `TITLE` | The puzzle being prepared. |
+| `PARTS_AVAILABLE` | `1`, or `2` once the human has solved part 1 on the website. |
+| `PUZZLE_FILE` | The puzzle description as HTML. |
+| `INPUT_FILE` | The personal input, in `AdventOfCode/Year{YEAR}/Input/`. The runner reads the same file, so nothing needs copying. The `Input` folders are git-ignored; never commit, move or rename these files. |
+| `INPUT_LINES`, `INPUT_MAX_LINE_LENGTH` | Size of the input. |
+
+If it prints `ERROR=...`, report that error to the human and stop. Never print or echo the `AoC-Session` value.
+
+## Step 2: Decide the mode
+
+The class file is `AdventOfCode/Year{YEAR}/Day{DAY}.cs`; the class is `Day{DAY}` without a leading zero.
+
+- **Create mode:** use this if the file does not exist, or if it is still an untouched stub (both `SolvePart1` and `SolvePart2` contain nothing but `return 0;`, apart from an optional `Parse(input);` call). Overwrite stubs.
+- **Part 2 mode:** use this if the file contains the human's own work, and `PARTS_AVAILABLE=2`. Only do the "Part 2 mode" section.
+- **Stop:** if the file contains the human's own work and `PARTS_AVAILABLE=1`, tell the human part 1 isn't solved on the website yet, and stop.
+
+## Step 3: Read the puzzle
+
+Read `PUZZLE_FILE` yourself. Never paste the puzzle text into the chat; the human reads it on the website.
+
+- **Example input:** usually the first `<pre><code>` block of the part, the one the walkthrough uses.
+- **Example answer:** the emphasized value (`<em>…</em>` or `<code><em>…</em></code>`) in the sentence that states what the whole example produces. This is usually near the end of the part, just before the question; ignore emphasized intermediate values. Use a number literal for numeric answers, a string for text answers.
+- **Not sure?** If you can't tell which block or value is the example input or answer, leave it as `null` and say so in the report. Don't guess.
+
+## Step 4: Examine the input format
+
+Read the first and last lines of `INPUT_FILE`. Check that it has the same shape as the example, and look for:
+
+- sections separated by blank lines
+- separators and number signs
+- fixed-width columns
+- whether leading spaces matter
+
+## Step 5: Write the class (create mode)
+
+Use exactly this shape. There are no comments and no `#region`s, and the only members are the ones shown:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace AdventOfCode.Year2026;
+
+class Day1 : IPuzzle
+{
+    public string ExampleInput => """
+        3   4
+        4   3
+        """;
+
+    public object ExampleAnswer1 => 11;
+    public object ExampleAnswer2 => null;
+
+    private List<int> _left;
+    private List<int> _right;
+
+    private void Parse(string input)
+    {
+        var lines = input.ReplaceLineEndings("\n").Split('\n');
+        _left = [];
+        _right = [];
+        foreach (var line in lines)
+        {
+            var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            _left.Add(int.Parse(parts[0]));
+            _right.Add(int.Parse(parts[1]));
+        }
+    }
+
+    public object SolvePart1(string input)
+    {
+        Parse(input);
+        return 0;
+    }
+
+    public object SolvePart2(string input)
+    {
+        return 0;
+    }
+}
+```
+
+Rules for the preparation:
+
+- **Parse only.** `Parse` converts the raw text into its natural data structures and nothing more. For example:
+  - numbers become `int` or `long` arrays and lists
+  - a grid becomes `char[,]` or `string[]`
+  - blank-line sections become separate fields
+  - each line becomes a tuple or record
+
+  Don't sort, sum, count, deduplicate or build lookups, graphs, adjacency lists or caches, and don't compute anything the puzzle asks for. Don't add any helper method other than `Parse`.
+- **Naming:** name fields after the puzzle's own nouns.
+- **Both inputs:** `Parse` must work on both the example input and the real input. Use `ReplaceLineEndings("\n")`, because raw string literals take the source file's line endings. Only trim where whitespace is meaningless.
+- **Raw strings:** keep the example in a raw string literal, indented eight spaces, with the closing `"""` at the same indentation. If the example itself contains `"""`, use more quote characters.
+- **No extras:** no comments, no hints, no `TODO`s, no XML docs, no unused fields, and no `using` directives beyond what's needed.
+- **Second example:** if part 1 already shows a separate example meant for part 2, it doesn't belong here; part 2 mode handles it.
+
+## Part 2 mode
+
+Read part 2 of `PUZZLE_FILE`.
+
+- **Different example:** if part 2 uses a different example than `ExampleInput`, add `public string ExampleInput2 => """…""";` directly below `ExampleInput`.
+- **Answer:** set `ExampleAnswer2` to part 2's example answer.
+
+Change nothing else in the file. If the human's `Parse` would crash on the new example, tell them in words; don't fix it.
+
+## Step 6: Verify the preparation
+
+```powershell
+dotnet build AdventOfCode
+```
+
+```powershell
+dotnet run --project AdventOfCode --no-build -- {YEAR} {DAY}
+```
+
+The build must succeed. The run must print both example lines without an exception; a ✗ against the stub's `0` is expected.
+
+If `Parse` throws on the example, fix `Parse`; it's still preparation. After step 6, never touch the file again.
+
+## Step 7: Rename the session
+
+Set the session title to `Day {DAY} - {slug}`, where `{slug}` is the puzzle title in lowercase kebab-case, for example `Day 1 - historian-hysteria`.
+
+In the Claude desktop app, use the `mcp__ccd_session_mgmt__set_session_title` tool; load it with ToolSearch first if it's deferred. If no such tool is available, tell the human the title to use.
+
+## Step 8: Report
+
+Keep the report short, with no hints and no restating of the puzzle:
+
+- the puzzle title and the class path, as a link
+- the example answers that were filled in, or which ones were left `null` and why
+- the fields `Parse` fills in: name and type only
+- whether the input was downloaded or already cached
+- one closing line saying coaching mode is on: from here on you only talk about the puzzle in words, and you'll never write code or give answers
+
+In part 2 mode, report only what changed.

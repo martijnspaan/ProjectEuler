@@ -5,13 +5,15 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace AdventOfCode.Year2021.Day5
+namespace AdventOfCode.Year2021
 {
-    class Part1
+    class Day5 : IPuzzle
     {
-        public static object Solve()
+        public string ExampleInput => "";
+
+        public object SolvePart1(string puzzleInput)
         {
-            List<Line> lines = File.ReadAllLines(@"Year2021\input\Day5.txt").ToLines();
+            List<Line> lines = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToLines();
 
             int width = lines.Max(line => Math.Max(line.From.X, line.To.X));
             int height = lines.Max(line => Math.Max(line.From.Y, line.To.Y));
@@ -28,13 +30,10 @@ namespace AdventOfCode.Year2021.Day5
 
             return overlappingLines;
         }
-    }
-    
-    class Part2
-    {
-        public static object Solve()
+
+        public object SolvePart2(string puzzleInput)
         {
-            List<Line> lines = File.ReadAllLines(@"Year2021\input\Day5.txt").ToLines(includeDiagonal: true);
+            List<Line> lines = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToLines(includeDiagonal: true);
 
             int width = lines.Max(line => Math.Max(line.From.X, line.To.X));
             int height = lines.Max(line => Math.Max(line.From.Y, line.To.Y));
