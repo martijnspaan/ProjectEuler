@@ -44,7 +44,7 @@ If it prints `ERROR=...`, report that error to the human and stop. Never print o
 
 The class file is `AdventOfCode/Year{YEAR}/Day{DAY}.cs`; the class is `Day{DAY}` without a leading zero.
 
-- **Create mode:** use this if the file does not exist, or if it is still an untouched stub (both `SolvePart1` and `SolvePart2` contain nothing but `return 0;`, apart from an optional `Parse(input);` call). Overwrite stubs.
+- **Create mode:** use this if the file does not exist, or if it is still an untouched stub (both `SolvePart1` and `SolvePart2` contain nothing but `return 0;`). Overwrite stubs.
 - **Part 2 mode:** use this if the file contains the human's own work, and `PARTS_AVAILABLE=2`. Only do the "Part 2 mode" section.
 - **Stop:** if the file contains the human's own work and `PARTS_AVAILABLE=1`, tell the human part 1 isn't solved on the website yet, and stop.
 
@@ -66,6 +66,26 @@ Read the first and last lines of `INPUT_FILE`. Check that it has the same shape 
 - whether leading spaces matter
 
 ## Step 5: Write the class (create mode)
+
+### How the runner uses the class
+
+Knowing this lets you write the class correctly, and later explain it to the human in words:
+
+- **Which class runs:** the runner picks up any class named `Day{N}` (1–25) in namespace `AdventOfCode.Year{YYYY}`.
+  - `Day99` is the per-year template and is never run.
+  - `dotnet run -- {year} {day}` runs that specific day; otherwise a `[Focus]` class runs, or else the newest day.
+- **Two instances:** it creates one instance for the example input and one for the real input.
+- **Call order on each instance:** `Prepare(input)`, `SolvePart1()`, then `Prepare(input)` again, then `SolvePart2()`.
+  - Part 2 therefore always starts from freshly prepared input, even when part 1 changed it.
+  - Fields that part 1 sets itself, rather than `Prepare`, are kept, so part 2 can continue from part 1's results.
+- **Examples:** the example runs first. The real input only runs once the example's result equals `ExampleAnswer1` or `ExampleAnswer2`, or when that answer is `null`.
+- **Separate part 2 example:** if `ExampleInput2` is set, part 2's example runs on a fresh instance. That instance first runs `Prepare` and `SolvePart1()` on `ExampleInput2`.
+
+### The template
+
+Each year folder has a template, `AdventOfCode/Year{YEAR}/Day99.cs`. If it's missing, create it first: the shape below with class `Day99`, an `ExampleInput` of `replace with example input`, both answers `null`, a single `string[] _lines` field split from the input in `Prepare`, and no comments. Then write `Day{DAY}.cs` in that shape.
+
+### Class shape
 
 Use exactly this shape. There are no comments and no `#region`s, and the only members are the ones shown:
 
@@ -89,7 +109,7 @@ class Day1 : IPuzzle
     private List<int> _left;
     private List<int> _right;
 
-    private void Parse(string input)
+    public void Prepare(string input)
     {
         var lines = input.ReplaceLineEndings("\n").Split('\n');
         _left = [];
@@ -102,13 +122,12 @@ class Day1 : IPuzzle
         }
     }
 
-    public object SolvePart1(string input)
+    public object SolvePart1()
     {
-        Parse(input);
         return 0;
     }
 
-    public object SolvePart2(string input)
+    public object SolvePart2()
     {
         return 0;
     }
@@ -117,15 +136,16 @@ class Day1 : IPuzzle
 
 Rules for the preparation:
 
-- **Parse only.** `Parse` converts the raw text into its natural data structures and nothing more. For example:
+- **Prepare runs before each part.** The runner calls `Prepare(input)` before `SolvePart1()` and again before `SolvePart2()` on the same instance. So `Prepare` must assign every field from scratch, creating new collections rather than adding to existing ones.
+- **Parse only.** `Prepare` converts the raw text into its natural data structures and nothing more. For example:
   - numbers become `int` or `long` arrays and lists
   - a grid becomes `char[,]` or `string[]`
   - blank-line sections become separate fields
   - each line becomes a tuple or record
 
-  Don't sort, sum, count, deduplicate or build lookups, graphs, adjacency lists or caches, and don't compute anything the puzzle asks for. Don't add any helper method other than `Parse`.
+  Don't sort, sum, count, deduplicate or build lookups, graphs, adjacency lists or caches, and don't compute anything the puzzle asks for. Don't add any helper method other than `Prepare`.
 - **Naming:** name fields after the puzzle's own nouns.
-- **Both inputs:** `Parse` must work on both the example input and the real input. Use `ReplaceLineEndings("\n")`, because raw string literals take the source file's line endings. Only trim where whitespace is meaningless.
+- **Both inputs:** `Prepare` must work on both the example input and the real input. Use `ReplaceLineEndings("\n")`, because raw string literals take the source file's line endings. Only trim where whitespace is meaningless.
 - **Raw strings:** keep the example in a raw string literal, indented eight spaces, with the closing `"""` at the same indentation. If the example itself contains `"""`, use more quote characters.
 - **No extras:** no comments, no hints, no `TODO`s, no XML docs, no unused fields, and no `using` directives beyond what's needed.
 - **Second example:** if part 1 already shows a separate example meant for part 2, it doesn't belong here; part 2 mode handles it.
@@ -137,7 +157,7 @@ Read part 2 of `PUZZLE_FILE`.
 - **Different example:** if part 2 uses a different example than `ExampleInput`, add `public string ExampleInput2 => """…""";` directly below `ExampleInput`.
 - **Answer:** set `ExampleAnswer2` to part 2's example answer.
 
-Change nothing else in the file. If the human's `Parse` would crash on the new example, tell them in words; don't fix it.
+Change nothing else in the file. If the human's `Prepare` would crash on the new example, tell them in words; don't fix it.
 
 ## Step 6: Verify the preparation
 
@@ -151,7 +171,7 @@ dotnet run --project AdventOfCode --no-build -- {YEAR} {DAY}
 
 The build must succeed. The run must print both example lines without an exception; a ✗ against the stub's `0` is expected.
 
-If `Parse` throws on the example, fix `Parse`; it's still preparation. After step 6, never touch the file again.
+If `Prepare` throws on the example, fix `Prepare`; it's still preparation. After step 6, never touch the file again.
 
 ## Step 7: Rename the session
 
@@ -165,7 +185,7 @@ Keep the report short, with no hints and no restating of the puzzle:
 
 - the puzzle title and the class path, as a link
 - the example answers that were filled in, or which ones were left `null` and why
-- the fields `Parse` fills in: name and type only
+- the fields `Prepare` fills in: name and type only
 - whether the input was downloaded or already cached
 - one closing line saying coaching mode is on: from here on you only talk about the puzzle in words, and you'll never write code or give answers
 

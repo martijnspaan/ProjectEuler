@@ -7,16 +7,20 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            int[] input = puzzleInput.ToIntArray();
+            int[] input = _input.ToIntArray();
 
             return 0;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            int[] input = puzzleInput.ToIntArray();
+            int[] input = _input.ToIntArray();
 
             return 0;
         }

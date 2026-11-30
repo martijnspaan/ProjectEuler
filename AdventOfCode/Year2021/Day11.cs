@@ -21,9 +21,13 @@ namespace AdventOfCode.Year2021
             (-1, -1)
         ];
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            int[,] input = puzzleInput.ToIntMatrix();
+            int[,] input = _input.ToIntMatrix();
 
             long flashes = 0;
 
@@ -67,9 +71,9 @@ namespace AdventOfCode.Year2021
             return flashes;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            int[,] input = puzzleInput.ToIntMatrix();
+            int[,] input = _input.ToIntMatrix();
 
             long flashes = 0;
 

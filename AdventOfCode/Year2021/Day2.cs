@@ -10,12 +10,16 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
             int horizontal = 0;
             int depth = 0;
 
-            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
+            string[] input = _input.ReplaceLineEndings("\n").Split('\n');
             foreach (var line in input)
             {
                 var (direction, amount) = line.Split(' ');
@@ -37,13 +41,13 @@ namespace AdventOfCode.Year2021
             return horizontal * depth;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
             int horizontal = 0;
             int depth = 0;
             int aim = 0;
 
-            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
+            string[] input = _input.ReplaceLineEndings("\n").Split('\n');
             foreach (var line in input)
             {
                 var (direction, amountString) = line.Split(' ');

@@ -7,16 +7,20 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "start-A\nstart-b\nA-c\nA-b\nb-d\nA-end\nb-end";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            IDictionary<string, ICollection<string>> map = puzzleInput.PlotMap();
+            IDictionary<string, ICollection<string>> map = _input.PlotMap();
 
             return FindRoutes(map, "start", "", null);
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            IDictionary<string, ICollection<string>> map = puzzleInput.PlotMap();
+            IDictionary<string, ICollection<string>> map = _input.PlotMap();
 
             return FindRoutes(map, "start");
         }

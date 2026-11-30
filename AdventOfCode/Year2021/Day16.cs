@@ -11,16 +11,20 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "A0016C880162017C3686B18A3D4780";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            puzzleInput.HexToBinaryString().ParsePackets().ToList();
+            _input.HexToBinaryString().ParsePackets().ToList();
 
             return 0; // Removed quick and dirty code for summing up values
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var packets = puzzleInput.HexToBinaryString().ParsePackets();
+            var packets = _input.HexToBinaryString().ParsePackets();
 
             return packets.First().Value;
         }

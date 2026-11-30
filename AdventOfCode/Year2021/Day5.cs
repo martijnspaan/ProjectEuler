@@ -11,9 +11,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            List<Line> lines = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToLines();
+            List<Line> lines = _input.ReplaceLineEndings("\n").Split('\n').ToLines();
 
             int width = lines.Max(line => Math.Max(line.From.X, line.To.X));
             int height = lines.Max(line => Math.Max(line.From.Y, line.To.Y));
@@ -31,9 +35,9 @@ namespace AdventOfCode.Year2021
             return overlappingLines;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            List<Line> lines = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToLines(includeDiagonal: true);
+            List<Line> lines = _input.ReplaceLineEndings("\n").Split('\n').ToLines(includeDiagonal: true);
 
             int width = lines.Max(line => Math.Max(line.From.X, line.To.X));
             int height = lines.Max(line => Math.Max(line.From.Y, line.To.Y));

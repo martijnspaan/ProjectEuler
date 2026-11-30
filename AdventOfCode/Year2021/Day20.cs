@@ -9,9 +9,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "..#.#..#####.#.#.#.###.##.....###.##.#..###.####..#####..#....#..#..##..###..######.###...####..#..#####..##..#.#####...##.#.#..#.##..#.#......#.###.######.###.####...#.##.##..#..#..#####.....#.#....###..#.##......#.....#..#..#..##..#...##.######.####.####.#.#...#.......#..#.#.#...####.##.#......#..#...##.#.##..#...##.#.##..###.#......#.#.......#.#.#.####.###.##...#.....####.#..#..#.##.#....##..#.####....##...##..#...#......#.#.......#.......##..####..#...#.#.#...##..#.#..###..#####........#..####......#..#\n\n#..#.\n#....\n##..#\n..#..\n..###";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            var input = puzzleInput.Split("\n\n");
+            var input = _input.Split("\n\n");
 
             string algorithm = input[0];
 
@@ -78,9 +82,9 @@ namespace AdventOfCode.Year2021
             return algorithm[value] == '#';
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var input = puzzleInput.Split("\n\n");
+            var input = _input.Split("\n\n");
 
             string algorithm = input[0];
 

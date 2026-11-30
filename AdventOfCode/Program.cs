@@ -55,24 +55,26 @@ catch (Exception ex)
 }
 
 // Separate instances for the example and the real input, so part 2 can continue on part 1's state.
+// Before each part the runner calls Prepare(input), so part 2 starts from freshly prepared input.
 var example = (IPuzzle)Activator.CreateInstance(target.Type)!;
 var real = (IPuzzle)Activator.CreateInstance(target.Type)!;
 var realPart1Ran = false;
 
 // When part 2 has its own example, give it a fresh instance that first runs part 1 on that example.
 var example2 = example;
-if (example.ExampleInput2 != example.ExampleInput)
+if (!string.IsNullOrEmpty(example.ExampleInput2) && example.ExampleInput2 != example.ExampleInput)
 {
     example2 = (IPuzzle)Activator.CreateInstance(target.Type)!;
-    try { example2.SolvePart1(example.ExampleInput2); } catch { /* part 1 may not apply to the part 2 example */ }
+    try { example2.Prepare(example.ExampleInput2); example2.SolvePart1(); }
+    catch { /* part 1 may not apply to the part 2 example */ }
 }
 
 Console.WriteLine();
-Run("Part 1", (p, s) => p.SolvePart1(s), example.ExampleAnswer1, example, example.ExampleInput);
+Run("Part 1", p => p.SolvePart1(), example.ExampleAnswer1, example, example.ExampleInput);
 Console.WriteLine();
-Run("Part 2", (p, s) => p.SolvePart2(s), example.ExampleAnswer2, example2, example.ExampleInput2);
+Run("Part 2", p => p.SolvePart2(), example.ExampleAnswer2, example2, example.ExampleInput2);
 
-void Run(string label, Func<IPuzzle, string, object> solve, object expected, IPuzzle exampleInstance, string exampleInput)
+void Run(string label, Func<IPuzzle, object> solve, object expected, IPuzzle exampleInstance, string exampleInput)
 {
     var passed = true;
     if (string.IsNullOrEmpty(exampleInput))
@@ -81,7 +83,7 @@ void Run(string label, Func<IPuzzle, string, object> solve, object expected, IPu
     }
     else
     {
-        var exampleResult = Time(() => solve(exampleInstance, exampleInput), out var exampleMs);
+        var exampleResult = Time(() => { exampleInstance.Prepare(exampleInput); return solve(exampleInstance); }, out var exampleMs);
         passed = expected is null || exampleResult?.ToString() == expected.ToString();
         var verdict = expected is null ? "(not checked)" : passed ? "✓" : $"✗ expected {expected}";
         Console.WriteLine($"{label} example: {exampleResult} {verdict}   [{exampleMs:0.###} ms]");
@@ -92,9 +94,12 @@ void Run(string label, Func<IPuzzle, string, object> solve, object expected, IPu
 
     // Part 2 relies on part 1 having run on the same instance.
     if (label == "Part 2" && !realPart1Ran)
-        real.SolvePart1(input);
+    {
+        real.Prepare(input);
+        real.SolvePart1();
+    }
 
-    var answer = Time(() => solve(real, input), out var answerMs);
+    var answer = Time(() => { real.Prepare(input); return solve(real); }, out var answerMs);
     if (label == "Part 1")
         realPart1Ran = true;
 

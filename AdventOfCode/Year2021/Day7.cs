@@ -8,9 +8,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "16,1,2,0,4,2,7,1,2,14";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            int[] input = puzzleInput.ToIntArray();
+            int[] input = _input.ToIntArray();
 
             return Enumerable.Range(input.Min(), input.Max()).Select(position =>
             {
@@ -18,9 +22,9 @@ namespace AdventOfCode.Year2021
             }).Min();
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            int[] input = puzzleInput.ToIntArray();
+            int[] input = _input.ToIntArray();
 
             return Enumerable.Range(input.Min(), input.Max()).Select(position =>
             {

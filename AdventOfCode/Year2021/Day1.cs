@@ -9,11 +9,15 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
             int largerMeasurements = 0;
 
-            int[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToIntArray();
+            int[] input = _input.ReplaceLineEndings("\n").Split('\n').ToIntArray();
 
             for (int i = 0; i < input.Length - 1; i++)
             {
@@ -24,11 +28,11 @@ namespace AdventOfCode.Year2021
             return largerMeasurements;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
             int largerMeasurements = 0;
 
-            int[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n').ToIntArray();
+            int[] input = _input.ReplaceLineEndings("\n").Split('\n').ToIntArray();
 
             for (int i = 2; i < input.Length - 1; i++)
             {

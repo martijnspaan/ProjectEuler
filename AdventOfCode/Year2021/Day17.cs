@@ -12,9 +12,13 @@ namespace AdventOfCode.Year2021
 
         public Regex PuzzleRegex = new(@"x=(?<x1>[\-0-9]+)..(?<x2>[\-0-9]+), y=(?<y1>[\-0-9]+)..(?<y2>[\0-9]+)");
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            var match = PuzzleRegex.Match(puzzleInput);
+            var match = PuzzleRegex.Match(_input);
             int x1 = int.Parse(match.Groups["x1"].Value);
             int x2 = int.Parse(match.Groups["x2"].Value);
             int y1 = int.Parse(match.Groups["y1"].Value);
@@ -54,9 +58,9 @@ namespace AdventOfCode.Year2021
             return highestPoint;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var match = PuzzleRegex.Match(puzzleInput);
+            var match = PuzzleRegex.Match(_input);
             int x1 = int.Parse(match.Groups["x1"].Value);
             int x2 = int.Parse(match.Groups["x2"].Value);
             int y1 = int.Parse(match.Groups["y1"].Value);

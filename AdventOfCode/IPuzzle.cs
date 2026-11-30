@@ -5,9 +5,11 @@ namespace AdventOfCode;
 /// and the runner in Program.cs picks it up automatically.
 /// </summary>
 /// <remarks>
-/// For each input (example and real) the runner creates a fresh instance and calls
-/// <see cref="SolvePart1"/> before <see cref="SolvePart2"/> on that same instance,
-/// so part 2 can reuse state that part 1 stored in fields.
+/// For each input (example and real) the runner uses one instance and calls
+/// <c>Prepare(input)</c>, <see cref="SolvePart1"/>, <c>Prepare(input)</c>, <see cref="SolvePart2"/>.
+/// Prepare runs again before part 2 so part 2 starts from unmodified input even when part 1
+/// changed it. So Prepare must (re)assign all input fields from scratch; anything part 1 stores
+/// in other fields is kept, letting part 2 continue from part 1's results.
 /// </remarks>
 public interface IPuzzle
 {
@@ -22,7 +24,10 @@ public interface IPuzzle
     /// <summary>Expected example answer for part 2; null means "not checked".</summary>
     object ExampleAnswer2 => null;
 
-    object SolvePart1(string input);
+    /// <summary>Turns the raw puzzle input into the fields the Solve methods work on.</summary>
+    void Prepare(string input);
 
-    object SolvePart2(string input);
+    object SolvePart1();
+
+    object SolvePart2();
 }

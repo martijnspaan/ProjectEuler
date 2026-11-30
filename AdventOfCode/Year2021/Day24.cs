@@ -12,11 +12,15 @@ namespace AdventOfCode.Year2021
         public string ExampleInput => "inp z\ninp x\nmul z 3\neql z x";
         //public string ExampleInput => "inp w\nadd z w\nmod z 2\ndiv w 2\nadd y w\nmod y 2\ndiv w 2\nadd x w\nmod x 2\ndiv w 2\nmod w 2";
 
-        public object SolvePart1(string puzzleInput)
-        {
-            if (puzzleInput == ExampleInput) return 0;
+        private string _input;
 
-            Operation[] alu = puzzleInput.ToOperations();
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
+        {
+            if (_input == ExampleInput) return 0;
+
+            Operation[] alu = _input.ToOperations();
 
             long maxModelNumber = 0;
 
@@ -150,9 +154,9 @@ namespace AdventOfCode.Year2021
             return variables['z'];
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            string[] alu = puzzleInput.Split('\n');
+            string[] alu = _input.Split('\n');
 
             return 0;
         }

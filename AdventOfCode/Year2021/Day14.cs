@@ -9,9 +9,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "NNCB\n\nCH -> B\nHH -> N\nCB -> H\nNH -> C\nHB -> C\nHC -> B\nHN -> C\nNN -> C\nBH -> H\nNC -> B\nNB -> B\nBN -> B\nBB -> N\nBC -> B\nCC -> N\nCN -> C";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            var (polymer, mapping) = puzzleInput.ToPolymerDefinition();
+            var (polymer, mapping) = _input.ToPolymerDefinition();
 
             for (int i = 0; i < 10; i++)
             {
@@ -34,9 +38,9 @@ namespace AdventOfCode.Year2021
             return groups.Max(group => group.Count()) - groups.Min(group => group.Count());
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var (template, mapping) = puzzleInput.ToPolymerDefinition();
+            var (template, mapping) = _input.ToPolymerDefinition();
 
             var polymers = new Dictionary<string, long>();
             foreach (var key in mapping.Keys)

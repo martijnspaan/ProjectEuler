@@ -14,9 +14,13 @@ namespace AdventOfCode.Year2021
 
         //public string ExampleInput => "[[3,[2,[1,[7,3]]]],[6,[5,[4,[3,2]]]]]";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            Queue<string> snailLines = new Queue<string>(puzzleInput.Replace(" ", "").Split('\n'));
+            Queue<string> snailLines = new Queue<string>(_input.Replace(" ", "").Split('\n'));
 
             string equation = snailLines.Dequeue();
 
@@ -128,9 +132,9 @@ namespace AdventOfCode.Year2021
             return false;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var lines = puzzleInput.Replace(" ", "").Split('\n');
+            var lines = _input.Replace(" ", "").Split('\n');
 
             long maxMagnitude = 0;
 

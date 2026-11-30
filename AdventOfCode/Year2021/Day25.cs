@@ -9,9 +9,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "v...>>.vv>\n.vv>>.vv..\n>>.>v>...v\n>>v>>.>.v.\nv>v.vv.v..\n>.>>..v...\n.vv..>.>v.\nv.v..>>v.v\n....v..v.>";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            (char[,] matrix, int width, int height) = puzzleInput.ToCucumberMatrix();
+            (char[,] matrix, int width, int height) = _input.ToCucumberMatrix();
 
             int step = 0;
 
@@ -86,9 +90,9 @@ namespace AdventOfCode.Year2021
             Console.WriteLine();
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            (char[,] matrix, int width, int height) = puzzleInput.ToCucumberMatrix();
+            (char[,] matrix, int width, int height) = _input.ToCucumberMatrix();
 
             return 0;
         }

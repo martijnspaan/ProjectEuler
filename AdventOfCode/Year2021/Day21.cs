@@ -9,9 +9,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "Player 1 starting position: 4\nPlayer 2 starting position: 8";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            var matches = Regex.Matches(puzzleInput, @"Player (?<player>\d).*(?<start>\d)");
+            var matches = Regex.Matches(_input, @"Player (?<player>\d).*(?<start>\d)");
             int player1Position = int.Parse(matches[0].Groups["start"].Value);
             int player2Position = int.Parse(matches[1].Groups["start"].Value);
             int player1Points = 0;
@@ -63,9 +67,9 @@ namespace AdventOfCode.Year2021
             return Math.Min(player1Points, player2Points) * diceRolls;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var matches = Regex.Matches(puzzleInput, @"Player (?<player>\d).*(?<start>\d)");
+            var matches = Regex.Matches(_input, @"Player (?<player>\d).*(?<start>\d)");
 
             Dictionary<(int player1Points, int player2Points, int player1Position, int player2Position, bool player1Turn), int> games = new()
             {

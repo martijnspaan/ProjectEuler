@@ -9,18 +9,22 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "2199943210\n3987894921\n9856789892\n8767896789\n9899965678";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            int[,] heightMap = puzzleInput.ToIntMatrix();
+            int[,] heightMap = _input.ToIntMatrix();
 
             LowPoint[] lowPoints = [.. heightMap.GetLowPoints()];
 
             return lowPoints.Select(lowPoint => lowPoint.Value).Sum() + lowPoints.Length;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            int[,] heightMap = puzzleInput.ToIntMatrix();
+            int[,] heightMap = _input.ToIntMatrix();
 
             LowPoint[] lowPoints = [.. heightMap.GetLowPoints()];
 

@@ -7,16 +7,20 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "1163751742\n1381373672\n2136511328\n3694931569\n7463417111\n1319128137\n1359912421\n3125421639\n1293138521\n2311944581";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            int[,] input = puzzleInput.ToIntMatrix();
+            int[,] input = _input.ToIntMatrix();
 
             return input.FindFastestPath();
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            int[,] input = puzzleInput.ToIntMatrix();
+            int[,] input = _input.ToIntMatrix();
 
             int originalWidth = input.GetLength(0);
             int originalHeight = input.GetLength(1);

@@ -12,9 +12,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "6,10\n0,14\n9,10\n0,3\n10,4\n4,11\n6,0\n6,12\n4,1\n0,13\n10,12\n3,4\n3,0\n8,4\n1,10\n2,14\n8,10\n9,0\n\nfold along y=7\nfold along x=5";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            var (dotMatrix, foldLines) = puzzleInput.ToDotMatrix();
+            var (dotMatrix, foldLines) = _input.ToDotMatrix();
 
             var line = foldLines.First();
 
@@ -38,9 +42,9 @@ namespace AdventOfCode.Year2021
             return dotMatrix.Positions().Count(pos => dotMatrix.At(pos) == 1);
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
-            var (dotMatrix, foldLines) = puzzleInput.ToDotMatrix();
+            var (dotMatrix, foldLines) = _input.ToDotMatrix();
 
             int finalWidth = dotMatrix.GetLength(0);
             int finalHeight = dotMatrix.GetLength(1);

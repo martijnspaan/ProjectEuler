@@ -8,9 +8,13 @@ namespace AdventOfCode.Year2021
     {
         public string ExampleInput => "";
 
-        public object SolvePart1(string puzzleInput)
+        private string _input;
+
+        public void Prepare(string input) => _input = input;
+
+        public object SolvePart1()
         {
-            string[] input = puzzleInput.ReplaceLineEndings("\n").Split('\n');
+            string[] input = _input.ReplaceLineEndings("\n").Split('\n');
 
             int rateLength = input.First().Length;
 
@@ -48,12 +52,12 @@ namespace AdventOfCode.Year2021
             return gammaRate * epsilonRate;
         }
 
-        public object SolvePart2(string puzzleInput)
+        public object SolvePart2()
         {
             int result = 0;
 
-            string[] oxygenGeneratorRatingInput = puzzleInput.ReplaceLineEndings("\n").Split('\n');
-            string[] CO2ScrubberRatingInput = puzzleInput.ReplaceLineEndings("\n").Split('\n');
+            string[] oxygenGeneratorRatingInput = _input.ReplaceLineEndings("\n").Split('\n');
+            string[] CO2ScrubberRatingInput = _input.ReplaceLineEndings("\n").Split('\n');
 
             int rateLength = oxygenGeneratorRatingInput.First().Length;
 
