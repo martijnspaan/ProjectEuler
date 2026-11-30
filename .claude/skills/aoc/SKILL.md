@@ -235,4 +235,5 @@ The merge is git work, not code, so it's allowed in coaching mode. Steps:
    If the merge has conflicts, run `git merge --abort` and `git switch {branch}`. Tell the human which files conflict, and stop.
 5. **Delete the branch.** Run `git branch -D {branch}`. It's force-delete, because after a squash merge git doesn't see the branch as merged.
 6. **Don't push** unless the human asks.
-7. **Report:** the master commit hash and that the branch is deleted. Coaching mode stays on for the rest of the session.
+7. **Rename the session.** Add the suffix ` [SOLVED]` to the title from step 7, for example `Day 1 - historian-hysteria [SOLVED]`. Use the same session-title tool as in step 7, and do this only after the merge succeeded.
+8. **Report:** the master commit hash, that the branch is deleted, and that the session is renamed. Coaching mode stays on for the rest of the session.
