@@ -244,7 +244,15 @@ The merge is git work, not code, so it's allowed in coaching mode. Steps:
 
 ### The session transcript
 
+First get the timed message list from the session log:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/aoc/timeline.ps1
+```
+
+It prints each chat message of this session as a line `=== [h:mm:ss] User` or `=== [h:mm:ss] Claude` followed by the message text, where the time is the elapsed time since the first `/aoc` command, so that command is `[0:00:00]`. Write the transcript from this output, not from memory. If it prints `ERROR=...`, write the transcript without timings and say so in the report.
+
 - **Heading:** `# Day {DAY}: {TITLE}, session transcript`.
-- **Contents:** the conversation text of this session only: the human's messages and your replies, in order, each starting with a bold speaker label, **User:** or **Claude:**.
+- **Contents:** the conversation text of this session only: the human's messages and your replies, in order, each starting with its time and a bold speaker label, for example `[0:12:06] **User:**` or `[0:12:14] **Claude:**`. When you merge consecutive Claude messages into one reply, use the time of the first.
 - **No code:** no code blocks, no inline code expressions, and nothing of the puzzle implementation. Identifiers such as class or field names may appear as plain words.
 - **Leave out:** tool calls and tool output, the puzzle description text, and puzzle answers.
