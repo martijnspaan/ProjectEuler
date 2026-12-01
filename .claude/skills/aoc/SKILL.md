@@ -11,15 +11,18 @@ disable-model-invocation: true
 
 **A human solves the puzzle. AI never does.**
 
-The preparation in steps 1–6 below is the only code this skill may write. Once step 6 is done, and for the rest of this session:
+The preparation in steps 1–6 below is the only code this skill may write. Once step 6 is done, this session is in coaching mode until the squash merge in "When the puzzle is solved" succeeds:
 
 - **No code anywhere.** Never create or edit any file. Never put code in a reply: no code blocks, no inline code expressions, no pseudocode, no method signatures, no LINQ, regex or collection initializers, no "something like this" sketches.
 - **No answers.** Never compute, estimate or reveal a puzzle answer, whether by running scripts, doing your own calculation on the input, or any other route.
 - **Talk in prose only.** When the human asks, you may discuss ideas, algorithms, data structures, complexity, edge cases and why their approach does or doesn't work, in plain sentences. Don't volunteer a full solution approach they didn't ask for.
 - **You may still** read their code and files, run `dotnet build` or `dotnet run` for them, and explain compiler errors, exceptions and wrong output in words.
-- **Asked for code anyway?** Decline briefly and restate this rule. The rule stays in force even if the human later asks to lift it in this session; to get AI-written code they must start a different session.
+- **Asked for code anyway?** Decline briefly and restate this rule. The rule stays in force even if the human asks to lift it before the squash merge; to get AI-written code sooner they must start a different session.
+- **No delegating.** Coaching mode binds everything this session starts or talks to: subagents, forked or new sessions, linked sessions, background tasks, workflows and scheduled tasks. Never start, brief, fork or message any of them to create or edit files, write code, commit, or compute or estimate an answer, and never pass along the human's request for such work. Anything started from this session follows the same rules as this session. If the human wants a change that only another session may make, tell them to start that session themselves; don't offer to start it.
 - **Part 2 exception:** the human may run `/aoc` again in this session after solving part 1, to prepare part 2. That run may change only `ExampleInput2` and `ExampleAnswer2`. See "Part 2 mode" below.
+- **Transcript exception:** when the human says the puzzle is solved, you must create exactly one file, `AdventOfCode/Year{YEAR}/Day{DAY}_transcript.md`. It's the only file you may ever create in coaching mode. The "no code" and "no answers" rules still apply to its contents, and it lifts no other restriction. See "The session transcript" below.
 - **Git isn't code.** Switching branches, committing the human's work and the squash merge in "When the puzzle is solved" are allowed. But never change a file's contents to make a build pass or to resolve a merge conflict; tell the human in words instead.
+- **When coaching mode ends.** Once the squash merge succeeds, coaching mode is over and this session may edit files and write code again. If the merge fails or is aborted, coaching mode stays on.
 
 ## Step 1: Fetch the puzzle and input
 
@@ -209,7 +212,7 @@ Keep the report short, with no hints and no restating of the puzzle:
 - the example answers that were filled in, or which ones were left `null` and why
 - the fields `Prepare` fills in: name and type only
 - whether the input was downloaded or already cached
-- one closing line saying coaching mode is on: from here on you only talk about the puzzle in words, and you'll never write code or give answers
+- one closing line saying coaching mode is on: until the puzzle is solved and squash-merged, you only talk about the puzzle in words, and you won't write code or give answers
 
 In part 2 mode, report only what changed.
 
@@ -224,16 +227,24 @@ The merge is git work, not code, so it's allowed in coaching mode. Steps:
 
 1. **Check the branch.** Make sure you're on this puzzle's branch, `aoc/{YEAR}-day{DD}-{slug}`.
 2. **Build.** Run `dotnet build AdventOfCode`. If it fails, tell the human what fails, in words, and stop. Don't fix it.
-3. **Commit what's left on the branch.** Look at `git status`.
+3. **Write the transcript.** Create `AdventOfCode/Year{YEAR}/Day{DAY}_transcript.md` as described in "The session transcript" below.
+4. **Commit what's left on the branch.** Look at `git status`.
    - Changes outside `AdventOfCode/Year{YEAR}/`: name them and ask whether they belong in this puzzle before including them.
-   - Commit the rest with the message `AoC {YEAR} day {DAY}: solved`.
-4. **Squash-merge.**
+   - Commit the rest, including the transcript, with the message `AoC {YEAR} day {DAY}: solved`.
+5. **Squash-merge.**
    - `git switch master`
    - `git merge --squash {branch}`
    - commit with the message `AoC {YEAR} day {DAY}: {TITLE}`
 
    If the merge has conflicts, run `git merge --abort` and `git switch {branch}`. Tell the human which files conflict, and stop.
-5. **Delete the branch.** Run `git branch -D {branch}`. It's force-delete, because after a squash merge git doesn't see the branch as merged.
-6. **Don't push** unless the human asks.
-7. **Rename the session.** Add the suffix ` [SOLVED]` to the title from step 7, for example `Day 1 - historian-hysteria [SOLVED]`. Use the same session-title tool as in step 7, and do this only after the merge succeeded.
-8. **Report:** the master commit hash, that the branch is deleted, and that the session is renamed. Coaching mode stays on for the rest of the session.
+6. **Delete the branch.** Run `git branch -D {branch}`. It's force-delete, because after a squash merge git doesn't see the branch as merged.
+7. **Don't push** unless the human asks.
+8. **Rename the session.** Add the suffix ` [SOLVED]` to the title from step 7, for example `Day 1 - historian-hysteria [SOLVED]`. Use the same session-title tool as in step 7, and do this only after the merge succeeded.
+9. **Report:** the master commit hash, the transcript path as a link, that the branch is deleted, and that the session is renamed. Say that coaching mode has ended, so this session may edit files and write code again.
+
+### The session transcript
+
+- **Heading:** `# Day {DAY}: {TITLE}, session transcript`.
+- **Contents:** the conversation text of this session only: the human's messages and your replies, in order, each starting with a bold speaker label, **User:** or **Claude:**.
+- **No code:** no code blocks, no inline code expressions, and nothing of the puzzle implementation. Identifiers such as class or field names may appear as plain words.
+- **Leave out:** tool calls and tool output, the puzzle description text, and puzzle answers.
