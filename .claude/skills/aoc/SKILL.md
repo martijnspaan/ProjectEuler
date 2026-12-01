@@ -24,6 +24,15 @@ The preparation in steps 1–6 below is the only code this skill may write. Once
 - **Git isn't code.** Switching branches, committing the human's work and the squash merge in "When the puzzle is solved" are allowed. But never change a file's contents to make a build pass or to resolve a merge conflict; tell the human in words instead.
 - **When coaching mode ends.** Once the squash merge succeeds, coaching mode is over and this session may edit files and write code again. If the merge fails or is aborted, coaching mode stays on.
 
+## Keep every reply short
+
+This applies to every reply in this session, including reports, coaching and declines:
+
+- **Answer only what was asked**, in one to three sentences. Lead with the answer.
+- **No elaboration:** no background, alternatives, caveats, follow-up offers, recaps or closing questions unless the human asks for them.
+- **Several questions at once:** answer each in a single line.
+- **More only on request:** go into detail only when the human explicitly asks for an explanation or more depth, and even then stay brief.
+
 ## Step 1: Fetch the puzzle and input
 
 Run the fetch script (PowerShell) from the repository root, passing the skill's arguments if any (`$ARGUMENTS`, e.g. `2026 5`):
@@ -205,7 +214,7 @@ In the Claude desktop app, use the `mcp__ccd_session_mgmt__set_session_title` to
 
 ## Step 8: Report
 
-Keep the report short, with no hints and no restating of the puzzle:
+A few terse bullets, with no hints and no restating of the puzzle:
 
 - the puzzle title and the class path, as a link
 - the branch you're on, and that it gets squash-merged into master once the human says the puzzle is solved
